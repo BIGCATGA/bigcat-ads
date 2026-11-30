@@ -2979,6 +2979,10 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .sm-shl .v2 small{font-size:13.5px;margin-top:2px;line-height:1.3}
 .sm-shn{display:grid;gap:4px;margin-top:14px;padding:12px 14px;background:var(--bg-soft);border-radius:12px;font-size:14px;line-height:1.6;color:var(--text-2)}.sm-shn b{color:var(--text);font-weight:600}.sm-shn .g{color:var(--good);font-weight:600}.sm-shn .r{color:var(--bad);font-weight:600}
 .sm-row3>.sm-share .sm-shl{width:100%}
+
+/* v143 · ตารางย้อนหลัง 7 วัน ยืดเต็มความสูงการ์ด */
+.sm-row3>.sm-late{display:flex;flex-direction:column}.sm-row3>.sm-late>.table-wrap{flex:1;display:flex;flex-direction:column}.sm-row3>.sm-late>.table-wrap>table{flex:1;height:100%}
+.sm-row3>.sm-late .sm-t tbody td,.sm-row3>.sm-late .sm-t tfoot td{vertical-align:middle !important}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -7751,8 +7755,8 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
           '<div><span>เคสประเมิน</span><b>' + F.int(x.est) + '</b>' + mc(x.est, xp.est) + '</div><i>›</i>' +
           '<div class="on"><span>ปิดได้</span><b data-n>' + F.int(x.closed) + '</b><em>วันนั้น ' + F.int(xr.closed) + ' · วันก่อน +' + F.int(xLate) + '</em></div></div>' +
           '<div class="sec">เงิน</div><div class="wf">' +
+          '<div class="rw"><span>ยอดรับซื้อ</span><b>' + F.int(x.bought) + mc(x.bought, xp.bought) + '</b></div>' +
           '<div class="rw"><span>ยอดขาย</span><b>' + F.int(x.sell) + mc(x.sell, xp.sell) + '</b></div>' +
-          '<div class="rw"><span>ยอดรับซื้อ</span><b>− ' + F.int(x.bought) + mc(x.bought, xp.bought) + '</b></div>' +
           '<div class="rw"><span>ยอดส่วนต่าง</span><b>' + F.int(x.diff) + mc(x.diff, xp.diff) + '</b></div>' +
           '<div class="rw m"><span>ค่า Ads <small>(Google)</small></span><b>− ' + F.int(Math.round(x.ads)) + mc(x.ads, xp.ads, 1, 1) + '</b></div></div>' +
           '<div class="tot"><span>หลังหักค่า Ads</span><div><b class="' + (x.net < 0 ? 'neg' : '') + '">' + F.int(Math.round(x.net)) + '</b>' + mc(x.net, xp.net) + '</div></div>' +
