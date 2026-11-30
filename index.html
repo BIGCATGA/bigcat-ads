@@ -2934,7 +2934,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .sm-dn .c small{max-width:none}
 .sm-dn .c{padding:0 52px;gap:2px}.sm-dn .c b{font-size:48px;letter-spacing:-.5px}.sm-dn .c span{font-size:16px;margin-top:6px;line-height:1.2}.sm-dn .c small{font-size:13.5px;line-height:1.2}
 .sm-row3>.sm-share .sm-dn{width:250px !important;height:250px !important}.sm-in .sm-dn .c b,.sm-row4 .sm-dn .c b{font-size:36px}
-.sm-cpt .gr-mo,.sm-sht .gr-mo{color:#fff;background:#3b3b48}.sm-cpt .gr-mo.g,.sm-sht .gr-mo.g{background:#00a844}.sm-cpt .gr-mo.r,.sm-sht .gr-mo.r{background:#dc2626}
+.sm-sht b small{font-size:15px;font-weight:400;color:var(--text-3)}.sm-cpt .gr-mo,.sm-sht .gr-mo{color:#fff;background:#3b3b48}.sm-cpt .gr-mo.g,.sm-sht .gr-mo.g{background:#00a844}.sm-cpt .gr-mo.r,.sm-sht .gr-mo.r{background:#dc2626}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -7807,7 +7807,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
         '<div>' + F.int(x.est) + '</div><div>' + F.int(x.cl) + '</div><div>' + (x.cl ? bt(x.ads / x.cl) : '–') + '</div>' +
         '<div class="net' + (x.net < 0 ? ' neg' : '') + '">' + bt(x.net) + '<span class="slot">' + (!tot && p ? cpMo(x.net, p.net) : '') + '</span></div></div>'; };
     var campSub = (sf.m === 'd' ? thBE(r[0]) : thBE(r[0], true) + ' – ' + thBE(r[1])) + ' · ▲▼ เทียบ' + (sf.m === 'd' ? 'วันก่อนหน้า' : 'ช่วงก่อน');
-    var campBody = '<div class="sm-cpt"><div class="h"><span>แคมเปญ</span><span>ค่า Ads</span><span>Conversion</span><span>Cost / conv.</span><span>เคสประเมิน</span><span>ปิดได้</span><span>฿ ต่อตัว</span><span>หลังหักค่า Ads</span></div>' +
+    var campBody = '<div class="sm-cpt"><div class="h"><span>แคมเปญ</span><span>ค่า Ads</span><span>Conversion</span><span>Cost / conv.</span><span>เคสประเมิน</span><span>ปิดได้</span><span>บาท / ตัว</span><span>หลังหักค่า Ads</span></div>' +
       cpRows.map(function (x) { return cpRow(x); }).join('') + cpRow(cpT, 1) + '</div>';
     var campHtml = '<div class="card sm-camp"><div class="card-head"><div><h2 class="card-title">แยกแคมเปญ</h2><div class="card-sub">' + campSub + '</div></div></div>' + campBody + '</div>';
     /* v136 · ค่า Ads ลงไปที่สินค้าไหน (วง + สัดส่วนค่า Ads เทียบส่วนต่าง) */
@@ -7819,12 +7819,12 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     var shTop = shL[0];
     var shareSub = (sf.m === 'd' ? thBE(r[0]) : thBE(r[0], true) + ' – ' + thBE(r[1])) + ' · ลงเงินเทียบกับส่วนต่างที่ได้กลับ';
     var shConv = shL.reduce(function (t, x) { return t + x.conv; }, 0), shPrA = Object.keys(cpP).reduce(function (t, k) { return t + cpP[k].ads; }, 0), shPrC = Object.keys(cpP).reduce(function (t, k) { return t + cpP[k].conv; }, 0);
-    var shTot = '<div class="sm-sht"><div><span>ใช้งบทั้งหมด</span><b>฿' + bt(shA) + '</b>' + cpMo(shA, shPrA, 1).replace(/gr-mo (g|r)/, 'gr-mo k') + '</div><div><span>Conversion</span><b>' + bt(shConv) + '</b>' + cpMo(shConv, shPrC) + '</div><div><span>Cost / conv.</span><b>' + (shConv ? '฿' + bt(shA / shConv) : '–') + '</b>' + (shConv && shPrC ? cpMo(shA / shConv, shPrA / shPrC, 1) : '') + '</div></div>';
+    var shTot = '<div class="sm-sht"><div><span>ใช้งบทั้งหมด</span><b>' + bt(shA) + ' <small>บาท</small></b>' + cpMo(shA, shPrA, 1).replace(/gr-mo (g|r)/, 'gr-mo k') + '</div><div><span>Conversion</span><b>' + bt(shConv) + '</b>' + cpMo(shConv, shPrC) + '</div><div><span>Cost / conv.</span><b>' + (shConv ? bt(shA / shConv) + ' <small>บาท</small>' : '–') + '</b>' + (shConv && shPrC ? cpMo(shA / shConv, shPrA / shPrC, 1) : '') + '</div></div>';
     var shareBody = (shA ? shTot + '<div class="sm-shb"><div class="sm-dn"><svg viewBox="0 0 260 260">' + shDonut + '</svg><div class="c"><b>' + Math.round(shPa(shTop)) + '%</b><span>' + shTop.n + '</span></div></div>' +
         '<div class="sm-shl"><div class="hh"><span></span><span>สินค้า</span><span>ค่า Ads</span><span>ส่วนต่าง</span></div>' +
         shL.map(function (x, i) { var pa = shPa(x), pd = shPd(x), k = x.diff < 0 ? 'bd' : pd > pa ? 'g' : pd < pa - 5 ? 'bd' : '', t = x.diff < 0 ? 'ขาดทุน' : pd > pa ? 'ได้คืนมากกว่า' : pd < pa - 5 ? 'ยังไม่คุ้ม' : 'พอ ๆ กัน';
           if (!x.ads && !x.diff) return '';
-          return '<div class="rw' + (i === 0 ? ' on' : '') + '"><i style="background:' + shCol[i] + '"></i><div class="n">' + x.n + '<small>฿' + bt(x.ads) + '</small></div><div class="v">' + Math.round(pa) + '%</div><div class="v2 ' + k + '">' + (x.diff < 0 ? '–' : Math.round(pd) + '%') + '<small>' + t + '</small></div></div>'; }).join('') +
+          return '<div class="rw' + (i === 0 ? ' on' : '') + '"><i style="background:' + shCol[i] + '"></i><div class="n">' + x.n + '<small>' + bt(x.ads) + ' บาท</small></div><div class="v">' + Math.round(pa) + '%</div><div class="v2 ' + k + '">' + (x.diff < 0 ? '–' : Math.round(pd) + '%') + '<small>' + t + '</small></div></div>'; }).join('') +
         '</div></div>' : '<div class="empty">ยังไม่มีค่า Ads ในช่วงนี้</div>');
     var shareHtml = '<div class="card sm-share"><div class="card-head"><div><h2 class="card-title">ค่า Ads ลงไปที่สินค้าไหน</h2><div class="card-sub">' + shareSub + '</div></div></div>' + shareBody + '</div>';
     var smTot = function (k) { return pts.reduce(function (t, p) { return t + (p[k] || 0); }, 0); }, tN = smTot('net'), tD = smTot('diff'), tA = smTot('ads');
