@@ -2935,6 +2935,24 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .sm-dn .c{padding:0 52px;gap:2px}.sm-dn .c b{font-size:48px;letter-spacing:-.5px}.sm-dn .c span{font-size:16px;margin-top:6px;line-height:1.2}.sm-dn .c small{font-size:13.5px;line-height:1.2}
 .sm-row3>.sm-share .sm-dn{width:250px !important;height:250px !important}.sm-in .sm-dn .c b,.sm-row4 .sm-dn .c b{font-size:36px}
 .sm-sht b small{font-size:15px;font-weight:400;color:var(--text-3)}.sm-cpt .gr-mo,.sm-sht .gr-mo{color:#fff;background:#3b3b48}.sm-cpt .gr-mo.g,.sm-sht .gr-mo.g{background:#00a844}.sm-cpt .gr-mo.r,.sm-sht .gr-mo.r{background:#dc2626}
+
+/* v140 · การ์ดสรุปประจำวัน แบบ B */
+.smb .sec{padding:16px 24px 8px;font-size:15.5px;font-weight:600;color:#c2410c}
+.smb .fl{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:stretch;padding:0 20px 6px}
+.smb .fl>div{background:var(--bg-soft);border-radius:14px;padding:10px 8px;text-align:center;display:grid;justify-items:center;align-content:center;gap:2px;min-width:0}
+.smb .fl span{font-size:15px;color:var(--text-2)}.smb .fl b{font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}.smb .fl em{font-style:normal;font-size:13.5px;opacity:.92}
+.smb .fl>div.on{background:var(--grad,linear-gradient(135deg,#eb6e28,#d03f22));color:#fff}.smb .fl>div.on span{color:#fff;opacity:.9}
+.smb .fl i{display:grid;place-items:center;font-style:normal;color:var(--text-3);font-size:18px}
+.smb .wf{padding:0 24px}.smb .wf .rw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line-strong,var(--line));font-size:17px}
+.smb .wf .rw span{color:var(--text-2)}.smb .wf .rw span small{font-size:14px;color:var(--text-3)}.smb .wf .rw b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.smb .wf .rw.m b{color:var(--bad)}
+.smb .tot{margin:12px 20px 0;background:var(--bg-soft);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.smb .tot span{font-weight:600;font-size:17px}.smb .tot>div{display:flex;align-items:center;gap:8px}.smb .tot b{font-size:34px;color:var(--good);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.smb .tot b.neg{color:var(--bad)}
+.smb .sm-cmp{padding:8px 24px 0}
+.smb .kp{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 20px 0;border-top:1px solid var(--line);padding-top:12px}.smb .kp div{text-align:center;font-size:14.5px;color:var(--text-3)}.smb .kp b{display:block;font-size:20px;color:var(--text);font-weight:600}
+.smb span.gr-mo{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff;background:#3b3b48;white-space:nowrap;line-height:1.5}.smb span.gr-mo.g{background:#00a844}.smb span.gr-mo.r{background:#dc2626}
+.sm-stmt{display:flex;flex-direction:column}.sm-stmt .smb{flex:1;display:flex;flex-direction:column}.sm-stmt .smb .kp{margin-top:auto}.sm-stmt .smb .sm-cmp{margin-bottom:14px}
+.smb span.gr-mo{color:#fff !important;font-size:12.5px !important;opacity:1 !important}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -7698,20 +7716,23 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     var html = '<div class="sm-wrap"><div class="sm-stmt">' +
       '<div class="sm-sh"><div class="d">' + (sf.m === 'd' ? 'สรุปประจำวัน' : sf.m === 'w' ? 'สรุปรายสัปดาห์' : 'สรุปรายเดือน') + '</div><h2>' + (sf.m === 'd' ? 'วัน' + DOW[dowOf(r[0])] + ' ' + thBE(r[0]) : sumTitle(sf.m, r).replace(/^สรุป(รายสัปดาห์|เดือน) /, '')) + '</h2>' +
         '<div class="sm-nav"><button data-sn="-1" aria-label="ก่อนหน้า">‹</button><input type="date" id="smD" value="' + sf.d + '"><button data-sn="1" aria-label="ถัดไป">›</button></div>' +
-        '<div class="sm-closed"><b data-n>' + F.int(x.closed) + '</b><small>ปิดได้ (ตัว)</small>' +
-          '<div class="sm-split"><span>เคสวันนั้น <b>' + F.int(xr.closed) + '</b></span><span class="pos">เคสวันก่อน <b>+' + F.int(xLate) + '</b></span></div></div></div>' +
-      '<div class="sm-body">' +
-        '<div class="ln"><span>Conversion' + ' <small class="muted">(Google Ads)</small>' + '</span><b>' + F.int(Math.round(x.conv)) + mo(x.conv, xp.conv) + '</b></div>' +
-        '<div class="ln sm-ga"><span>การกดทักทั้งหมด</span><b>' + ((S.data.ga4 || []).length ? F.int(Math.round(x.ga4)) : '<small class="muted">ยังไม่มีข้อมูล</small>') + '</b></div>' +
-        '<div class="ln"><span>จำนวนเคสประเมิน</span><b>' + F.int(x.est) + mo(x.est, xp.est) + '</b></div>' +
-        '<div class="ln"><span>ค่า Ads <small class="muted">(Google)</small></span><b>' + F.int(Math.round(x.ads)) + mo(x.ads, xp.ads, true) + '</b></div>' +
-        '<div class="ln"><span>ยอดรับซื้อ</span><b>' + F.int(x.bought) + mo(x.bought, xp.bought) + '</b></div>' +
-        '<div class="ln"><span>ยอดขาย</span><b>' + F.int(x.sell) + mo(x.sell, xp.sell) + '</b></div>' +
-        '<div class="ln"><span>ยอดส่วนต่าง</span><b>' + F.int(x.diff) + mo(x.diff, xp.diff) + '</b></div>' +
-        '<div class="ln tot"><span>ส่วนต่างหลังหักค่า Ads</span><b class="' + (x.net < 0 ? 'neg' : '') + '">' + F.int(Math.round(x.net)) + mo(x.net, xp.net) + '</b></div>' +
-        '<div class="sm-cmp">▲▼ เทียบ ' + prTxt + '</div></div>' +
-      '<div class="sm-kp k6"><div><b>' + pct(x.closed, x.est) + '</b>ปิด/เคสประเมิน</div><div><b>' + pct(x.est, x.conv) + '</b>Conv. → เคส</div><div><b>' + bt(x.est ? x.ads / x.est : null) + '</b>฿/เคสประเมิน</div>' +
-        '<div><b>' + bt(x.conv ? x.ads / x.conv : null) + '</b>฿/conv.</div><div><b>' + bt(x.closed ? x.ads / x.closed : null) + '</b>฿/ตัว</div><div><b>' + pct(x.diff, x.bought) + '</b>ส่วนต่าง/รับซื้อ</div></div>' +
+        '</div>' +
+      /* v140 · การ์ดสรุปแบบ B: ลูกค้า (Conversion → เคส → ปิดได้) · เงิน (ขาย − รับซื้อ = ส่วนต่าง − ค่า Ads) */
+      (function () {
+        var mc = function (v, p, bad, neu) { if (!p || v == null || !isFinite(v)) return ''; var d = (v - p) / Math.abs(p) * 100, a = Math.abs(d); if (a < 0.5) return '<span class="gr-mo k">ทรงตัว</span>'; var g = bad ? d < 0 : d > 0; return '<span class="gr-mo ' + (neu ? 'k' : g ? 'g' : 'r') + '">' + (d > 0 ? '▲ ' : '▼ ') + (a >= 10 ? Math.round(a) : a.toFixed(1)) + '%</span>'; };
+        return '<div class="smb"><div class="sec">ลูกค้า</div><div class="fl">' +
+          '<div><span>Conversion</span><b>' + F.int(Math.round(x.conv)) + '</b>' + mc(x.conv, xp.conv) + '</div><i>›</i>' +
+          '<div><span>เคสประเมิน</span><b>' + F.int(x.est) + '</b>' + mc(x.est, xp.est) + '</div><i>›</i>' +
+          '<div class="on"><span>ปิดได้</span><b data-n>' + F.int(x.closed) + '</b><em>วันนั้น ' + F.int(xr.closed) + ' · วันก่อน +' + F.int(xLate) + '</em></div></div>' +
+          '<div class="sec">เงิน</div><div class="wf">' +
+          '<div class="rw"><span>ยอดขาย</span><b>' + F.int(x.sell) + mc(x.sell, xp.sell) + '</b></div>' +
+          '<div class="rw"><span>ยอดรับซื้อ</span><b>− ' + F.int(x.bought) + mc(x.bought, xp.bought) + '</b></div>' +
+          '<div class="rw"><span>ยอดส่วนต่าง</span><b>' + F.int(x.diff) + mc(x.diff, xp.diff) + '</b></div>' +
+          '<div class="rw m"><span>ค่า Ads <small>(Google)</small></span><b>− ' + F.int(Math.round(x.ads)) + mc(x.ads, xp.ads, 1, 1) + '</b></div></div>' +
+          '<div class="tot"><span>หลังหักค่า Ads</span><div><b class="' + (x.net < 0 ? 'neg' : '') + '">' + F.int(Math.round(x.net)) + '</b>' + mc(x.net, xp.net) + '</div></div>' +
+          '<div class="sm-cmp">▲▼ เทียบ ' + prTxt + '</div>' +
+          '<div class="kp"><div><b>' + pct(x.closed, x.est) + '</b>ปิด/เคส</div><div><b>' + bt(x.conv ? x.ads / x.conv : null) + '</b>บาท/conv.</div><div><b>' + bt(x.closed ? x.ads / x.closed : null) + '</b>บาท/ตัว</div></div></div>';
+      })() +
       '<div class="sm-foot"><div class="chip-group">' + [['d', 'วัน'], ['w', 'สัปดาห์'], ['m', 'เดือน']].map(function (p) { return '<button data-sm="' + p[0] + '" class="' + (sf.m === p[0] ? 'on' : '') + '">' + p[1] + '</button>'; }).join('') + '</div>' +
         '<button class="btn line" id="smCopy">' + I.copy + ' LINE</button></div></div>';
     // ---- ย้อนหลัง 7 วัน ----
@@ -7859,8 +7880,8 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
   // v92 — กราฟแบบ 2A: แท่งแคปซูล ขึ้น = เหลือหลังหักค่า Ads · ลง = ค่า Ads (สีเดียวกับการ์ดแยกหมวดสินค้า)
   function smChart(svg, tip, pts) {
     if (!svg) return;
-    var box = svg.parentNode, W = box.clientWidth || 800, H = Math.max(300, box.clientHeight || 380), L = 4, R = 4, T = 30, B = 30, GAP = 0, n = pts.length, gw = (W - L - R) / n, bw = Math.max(8, Math.min(40, gw * 0.6));
-    var up = Math.max.apply(null, pts.map(function (p) { return Math.abs(p.net); }).concat([1])) * 1.6, dn = 0; // v99 — แท่งใช้ ~60% ล่าง เส้นยอดรับซื้ออยู่แถบบน
+    var box = svg.parentNode, W = box.clientWidth || 800, H = Math.max(300, box.clientHeight || 380), L = 4, R = 4, T = 30, B = 30, GAP = 0, n = pts.length, gw = (W - L - R) / n, bw = Math.max(8, Math.min(46, gw * 0.62));
+    var up = Math.max.apply(null, pts.map(function (p) { return Math.abs(p.net); }).concat([1])) * 1.5, dn = 0; // v99 — แท่งใช้ ~60% ล่าง เส้นยอดรับซื้ออยู่แถบบน
     var ph = H - T - B - GAP, sc = ph / (up + dn), z = T + up * sc, z2 = z + GAP, avg = pts.reduce(function (t, p) { return t + p.net; }, 0) / n;
     function cx(i) { return L + i * gw + gw / 2; }
     function k(v) { var a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1000 ? (a / 1000).toFixed(a >= 1e5 ? 0 : 1).replace('.0', '') + 'k' : Math.round(a)); }
@@ -7871,7 +7892,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       pts.forEach(function (p, i) { var on = cur === i, dim = cur >= 0 && !on, x = cx(i) - bw / 2, hu = Math.max(p.net, 0) * sc, hd = p.ads * sc;
         if (on) o += '<rect class="sm-hl" x="' + (cx(i) - gw / 2 + 3) + '" y="' + (T - 26) + '" width="' + (gw - 6) + '" height="' + (H - B - T + 26) + '" rx="14"/>';
         o += pill(x, T, bw, z - T, 'sm-rail');
-        o += '<g>' + (p.net >= 0 ? pill(x, z - hu, bw, Math.max(hu, p.net ? bw : 0), 'sm-up') : pill(x, z - bw, bw, bw, 'sm-neg')) + '</g>';
+        o += '<g>' + (p.net >= 0 ? pill(x, z - Math.max(hu, p.net ? bw : 0), bw, Math.max(hu, p.net ? bw : 0), 'sm-up') : pill(x, z - bw, bw, bw, 'sm-neg')) + '</g>';
         if (n <= 20 || on) {
           o += '<text class="sm-vu' + (p.net < 0 ? ' neg' : '') + '" x="' + cx(i) + '" y="' + (z - Math.max(hu, bw) - 8) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + k(p.net) + '</text>';
         }
@@ -7880,7 +7901,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       // v100 — เส้นจำนวนเครื่องที่รับซื้อ (ปิดได้): เส้นโค้งเทาเข้ม + จุดกลมขอบเข้ม + ป้ายตัวเลขเล็ก (สเกลของตัวเอง อยู่แถบบนของกราฟ)
       var bv = pts.map(function (p) { return p.closed || 0; }), bmx = Math.max.apply(null, bv.concat([1])), bmn = Math.min.apply(null, bv);
       if (bmx > 0) {
-        var by = function (v) { return T + 14 + (1 - (v - bmn) / ((bmx - bmn) || 1)) * ph * 0.26; }, bp = bv.map(function (v, i) { return [cx(i), by(v)]; });
+        var by = function (v) { return T + 10 + (1 - (v - bmn) / ((bmx - bmn) || 1)) * ph * 0.2; }, bp = bv.map(function (v, i) { return [cx(i), by(v)]; });
         o += '<path class="sm-bl" d="' + esSmooth(bp) + '"/>';
         bp.forEach(function (q, i) { var on = i === cur; o += '<circle class="sm-bd2' + (on ? ' on' : '') + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (on ? 5.5 : 4) + '"/>' + (n <= 20 || on ? '<text class="sm-bt" x="' + q[0] + '" y="' + (q[1] - 10) + '" text-anchor="middle">' + F.int(bv[i]) + '</text>' : ''); });
       }
