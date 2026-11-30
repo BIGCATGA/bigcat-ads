@@ -2969,6 +2969,16 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .sm-cpt .h span{line-height:1.25}.sm-in.sm-camp .sm-cpt .h{font-size:14px;align-items:end}.sm-in.sm-camp .sm-cpt .rw{font-size:15.5px}
 .sm-cpt .slot{width:70px}.sm-cpt .slot .gr-mo{font-size:11.5px;padding:2px 7px}
 @media(max-width:860px){.sm-in.sm-camp .sm-cpt .h,.sm-in.sm-camp .sm-cpt .rw{min-width:980px}}
+
+/* v142 · การ์ดค่า Ads ลงไปที่สินค้าไหน: คอลัมน์ตรงกัน + คำอธิบายส่วนต่าง */
+.sm-shl .hh,.sm-shl .rw,.sm-row3>.sm-share .sm-shl .hh,.sm-row3>.sm-share .sm-shl .rw{grid-template-columns:26px minmax(0,1fr) 86px 118px;gap:12px}
+.sm-shl .hh{align-items:end;line-height:1.25;font-size:14px}
+.sm-shl .rw{align-items:start;padding:14px 0}.sm-shl .rw i{margin-top:8px}
+.sm-shl .n{font-size:18px;line-height:1.3}.sm-shl .n small{font-size:14px;margin-top:2px}
+.sm-shl .v,.sm-shl .v2{font-size:22px;line-height:1.3;font-weight:600;text-align:right}
+.sm-shl .v2 small{font-size:13.5px;margin-top:2px;line-height:1.3}
+.sm-shn{display:grid;gap:4px;margin-top:14px;padding:12px 14px;background:var(--bg-soft);border-radius:12px;font-size:14px;line-height:1.6;color:var(--text-2)}.sm-shn b{color:var(--text);font-weight:600}.sm-shn .g{color:var(--good);font-weight:600}.sm-shn .r{color:var(--bad);font-weight:600}
+.sm-row3>.sm-share .sm-shl{width:100%}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -7858,11 +7868,11 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     var shConv = shL.reduce(function (t, x) { return t + x.conv; }, 0), shPrA = Object.keys(cpP).reduce(function (t, k) { return t + cpP[k].ads; }, 0), shPrC = Object.keys(cpP).reduce(function (t, k) { return t + cpP[k].conv; }, 0);
     var shTot = '<div class="sm-sht"><div><span>ใช้งบทั้งหมด</span><b>' + bt(shA) + ' <small>บาท</small></b>' + cpMo(shA, shPrA, 1).replace(/gr-mo (g|r)/, 'gr-mo k') + '</div><div><span>Conversion</span><b>' + bt(shConv) + '</b>' + cpMo(shConv, shPrC) + '</div><div><span>Cost / conv.</span><b>' + (shConv ? bt(shA / shConv) + ' <small>บาท</small>' : '–') + '</b>' + (shConv && shPrC ? cpMo(shA / shConv, shPrA / shPrC, 1) : '') + '</div></div>';
     var shareBody = (shA ? shTot + '<div class="sm-shb"><div class="sm-dn"><svg viewBox="0 0 260 260">' + shDonut + '</svg><div class="c"><b>' + Math.round(shPa(shTop)) + '%</b><span>' + shTop.n + '</span></div></div>' +
-        '<div class="sm-shl"><div class="hh"><span></span><span>สินค้า</span><span>ค่า Ads</span><span>ส่วนต่าง</span></div>' +
+        '<div class="sm-shl"><div class="hh"><span></span><span>สินค้า</span><span>สัดส่วน<br>ค่า Ads</span><span>สัดส่วน<br>ส่วนต่าง</span></div>' +
         shL.map(function (x, i) { var pa = shPa(x), pd = shPd(x), k = x.diff < 0 ? 'bd' : pd > pa ? 'g' : pd < pa - 5 ? 'bd' : '', t = x.diff < 0 ? 'ขาดทุน' : pd > pa ? 'ได้คืนมากกว่า' : pd < pa - 5 ? 'ยังไม่คุ้ม' : 'พอ ๆ กัน';
           if (!x.ads && !x.diff) return '';
           return '<div class="rw' + (i === 0 ? ' on' : '') + '"><i style="background:' + shCol[i] + '"></i><div class="n">' + x.n + '<small>' + bt(x.ads) + ' บาท</small></div><div class="v">' + Math.round(pa) + '%</div><div class="v2 ' + k + '">' + (x.diff < 0 ? '–' : Math.round(pd) + '%') + '<small>' + t + '</small></div></div>'; }).join('') +
-        '</div></div>' : '<div class="empty">ยังไม่มีค่า Ads ในช่วงนี้</div>');
+        '</div></div><div class="sm-shn"><div><b>ส่วนต่าง</b> = ยอดขาย − ยอดรับซื้อ ของเครื่องที่ปิดได้ในสินค้านั้น คิดเป็น % ของส่วนต่างทั้งหมด</div><div><span class="g">ได้คืนมากกว่า</span> สัดส่วนส่วนต่างสูงกว่าสัดส่วนค่า Ads</div><div><span class="r">ยังไม่คุ้ม</span> สัดส่วนส่วนต่างต่ำกว่าสัดส่วนค่า Ads ตั้งแต่ 5 จุด</div><div><b>พอ ๆ กัน</b> ห่างกันไม่ถึง 5 จุด</div></div>' : '<div class="empty">ยังไม่มีค่า Ads ในช่วงนี้</div>');
     var shareHtml = '<div class="card sm-share"><div class="card-head"><div><h2 class="card-title">ค่า Ads ลงไปที่สินค้าไหน</h2><div class="card-sub">' + shareSub + '</div></div></div>' + shareBody + '</div>';
     var smTot = function (k) { return pts.reduce(function (t, p) { return t + (p[k] || 0); }, 0); }, tN = smTot('net'), tD = smTot('diff'), tA = smTot('ads');
     /* v137 · รวมในหน้าเดียว: ขวา = กราฟ + การ์ดเสริม · ล่าง = อีกการ์ด */
