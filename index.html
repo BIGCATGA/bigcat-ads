@@ -2925,6 +2925,16 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 /* v137 · ค่า Ads ลงไปที่สินค้าไหน แทนที่แยกหมวดสินค้า (ข้างตารางย้อนหลัง 7 วัน) */
 .sm-row3>.sm-share{margin-top:0;display:flex;flex-direction:column}.sm-row3>.sm-share .sm-shb{max-width:none}
 @media(min-width:1601px){.sm-row3>.sm-share .sm-shb{grid-template-columns:1fr;justify-items:center;gap:22px;flex:1;align-content:start}.sm-row3>.sm-share .sm-shl{width:100%}.sm-row3>.sm-share .sm-dn{width:220px;height:220px}.sm-row3>.sm-share .sm-shl .hh,.sm-row3>.sm-share .sm-shl .rw{grid-template-columns:26px minmax(0,1fr) 64px 110px}}
+
+/* v138 · เก็บงานแยกแคมเปญ / ค่า Ads ลงไปที่สินค้าไหน */
+.sm-cpt .slot{display:inline-block;width:86px;text-align:right}.sm-cpt .slot .gr-mo{margin-left:0}
+.sm-right .sm-cw{min-height:300px}
+.sm-sht{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}.sm-sht>div{background:var(--bg-soft);border-radius:14px;padding:12px 14px;min-width:0}
+.sm-sht span{display:block;font-size:15px;color:var(--text-2)}.sm-sht span.gr-mo{display:inline-block;color:#fff}.sm-sht b{display:block;font-size:24px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}.sm-sht .gr-mo{font-size:12.5px;padding:2px 9px;margin-top:4px}
+.sm-dn .c small{max-width:none}
+.sm-dn .c{padding:0 52px;gap:2px}.sm-dn .c b{font-size:48px;letter-spacing:-.5px}.sm-dn .c span{font-size:16px;margin-top:6px;line-height:1.2}.sm-dn .c small{font-size:13.5px;line-height:1.2}
+.sm-row3>.sm-share .sm-dn{width:250px !important;height:250px !important}.sm-in .sm-dn .c b,.sm-row4 .sm-dn .c b{font-size:36px}
+.sm-cpt .gr-mo,.sm-sht .gr-mo{color:#fff;background:#3b3b48}.sm-cpt .gr-mo.g,.sm-sht .gr-mo.g{background:#00a844}.sm-cpt .gr-mo.r,.sm-sht .gr-mo.r{background:#dc2626}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -7793,9 +7803,9 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     var cpT = cpRows.reduce(function (t, x) { ['ads', 'conv', 'est', 'cl', 'diff', 'net'].forEach(function (f) { t[f] += x[f]; }); return t; }, { n: 'รวม', ads: 0, conv: 0, est: 0, cl: 0, diff: 0, net: 0 });
     var cpRow = function (x, tot) { var p = cpP[x.k];
       return '<div class="rw' + (tot ? ' tot' : '') + (x.k === 'other' ? ' ot' : '') + '"><div class="n">' + x.n + '</div><div>' + bt(x.ads) + '</div><div>' + bt(x.conv) + '</div>' +
-        '<div>' + (x.conv ? bt(x.ads / x.conv) : '–') + (!tot && p && p.conv && x.conv ? cpMo(x.ads / x.conv, p.ads / p.conv, 1) : '') + '</div>' +
+        '<div>' + (x.conv ? bt(x.ads / x.conv) : '–') + '<span class="slot">' + (!tot && p && p.conv && x.conv ? cpMo(x.ads / x.conv, p.ads / p.conv, 1) : '') + '</span></div>' +
         '<div>' + F.int(x.est) + '</div><div>' + F.int(x.cl) + '</div><div>' + (x.cl ? bt(x.ads / x.cl) : '–') + '</div>' +
-        '<div class="net' + (x.net < 0 ? ' neg' : '') + '">' + bt(x.net) + (!tot && p ? cpMo(x.net, p.net) : '') + '</div></div>'; };
+        '<div class="net' + (x.net < 0 ? ' neg' : '') + '">' + bt(x.net) + '<span class="slot">' + (!tot && p ? cpMo(x.net, p.net) : '') + '</span></div></div>'; };
     var campSub = (sf.m === 'd' ? thBE(r[0]) : thBE(r[0], true) + ' – ' + thBE(r[1])) + ' · ▲▼ เทียบ' + (sf.m === 'd' ? 'วันก่อนหน้า' : 'ช่วงก่อน');
     var campBody = '<div class="sm-cpt"><div class="h"><span>แคมเปญ</span><span>ค่า Ads</span><span>Conversion</span><span>Cost / conv.</span><span>เคสประเมิน</span><span>ปิดได้</span><span>฿ ต่อตัว</span><span>หลังหักค่า Ads</span></div>' +
       cpRows.map(function (x) { return cpRow(x); }).join('') + cpRow(cpT, 1) + '</div>';
@@ -7805,10 +7815,12 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     var shL = CPG.map(function (c) { return cpN[c[0]]; }).sort(function (p, q) { return q.ads - p.ads; }).concat([cpN.other]);
     var shA = shL.reduce(function (t, x) { return t + x.ads; }, 0), shD = shL.reduce(function (t, x) { return t + Math.max(0, x.diff); }, 0);
     var shPa = function (x) { return shA ? x.ads / shA * 100 : 0; }, shPd = function (x) { return shD ? Math.max(0, x.diff) / shD * 100 : 0; };
-    var shDonut = (function () { var r = 100, L = 2 * Math.PI * r, g = 16, a0 = 0, o = ''; shL.forEach(function (x, i) { if (!x.ads) return; var len = x.ads / shA * L; o += '<circle cx="130" cy="130" r="' + r + '" fill="none" stroke="' + shCol[i] + '" stroke-width="22" stroke-linecap="round" stroke-dasharray="' + Math.max(len - g, 1).toFixed(1) + ' ' + L.toFixed(1) + '" stroke-dashoffset="' + (-(a0 + g / 2)).toFixed(1) + '" transform="rotate(-90 130 130)"/>'; a0 += len; }); return o; })();
+    var shDonut = (function () { /* v138 · แบบ A วงหนา ไม่มีช่องว่าง */ var r = 94, L = 2 * Math.PI * r, a0 = 0, o = ''; shL.forEach(function (x, i) { if (!x.ads) return; var len = x.ads / shA * L; o += '<circle cx="130" cy="130" r="' + r + '" fill="none" stroke="' + shCol[i] + '" stroke-width="36" stroke-dasharray="' + (len + .6).toFixed(1) + ' ' + L.toFixed(1) + '" stroke-dashoffset="' + (-a0).toFixed(1) + '" transform="rotate(-90 130 130)"/>'; a0 += len; }); return o; })();
     var shTop = shL[0];
     var shareSub = (sf.m === 'd' ? thBE(r[0]) : thBE(r[0], true) + ' – ' + thBE(r[1])) + ' · ลงเงินเทียบกับส่วนต่างที่ได้กลับ';
-    var shareBody = (shA ? '<div class="sm-shb"><div class="sm-dn"><svg viewBox="0 0 260 260">' + shDonut + '</svg><div class="c"><b>' + Math.round(shPa(shTop)) + '%</b><span>' + shTop.n + '</span>' + (shD ? '<small>ได้คืน ' + Math.round(shPd(shTop)) + '% ของส่วนต่าง</small>' : '') + '</div></div>' +
+    var shConv = shL.reduce(function (t, x) { return t + x.conv; }, 0), shPrA = Object.keys(cpP).reduce(function (t, k) { return t + cpP[k].ads; }, 0), shPrC = Object.keys(cpP).reduce(function (t, k) { return t + cpP[k].conv; }, 0);
+    var shTot = '<div class="sm-sht"><div><span>ใช้งบทั้งหมด</span><b>฿' + bt(shA) + '</b>' + cpMo(shA, shPrA, 1).replace(/gr-mo (g|r)/, 'gr-mo k') + '</div><div><span>Conversion</span><b>' + bt(shConv) + '</b>' + cpMo(shConv, shPrC) + '</div><div><span>Cost / conv.</span><b>' + (shConv ? '฿' + bt(shA / shConv) : '–') + '</b>' + (shConv && shPrC ? cpMo(shA / shConv, shPrA / shPrC, 1) : '') + '</div></div>';
+    var shareBody = (shA ? shTot + '<div class="sm-shb"><div class="sm-dn"><svg viewBox="0 0 260 260">' + shDonut + '</svg><div class="c"><b>' + Math.round(shPa(shTop)) + '%</b><span>' + shTop.n + '</span></div></div>' +
         '<div class="sm-shl"><div class="hh"><span></span><span>สินค้า</span><span>ค่า Ads</span><span>ส่วนต่าง</span></div>' +
         shL.map(function (x, i) { var pa = shPa(x), pd = shPd(x), k = x.diff < 0 ? 'bd' : pd > pa ? 'g' : pd < pa - 5 ? 'bd' : '', t = x.diff < 0 ? 'ขาดทุน' : pd > pa ? 'ได้คืนมากกว่า' : pd < pa - 5 ? 'ยังไม่คุ้ม' : 'พอ ๆ กัน';
           if (!x.ads && !x.diff) return '';
@@ -7847,7 +7859,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
   // v92 — กราฟแบบ 2A: แท่งแคปซูล ขึ้น = เหลือหลังหักค่า Ads · ลง = ค่า Ads (สีเดียวกับการ์ดแยกหมวดสินค้า)
   function smChart(svg, tip, pts) {
     if (!svg) return;
-    var box = svg.parentNode, W = box.clientWidth || 800, H = Math.max(360, box.clientHeight || 380), L = 4, R = 4, T = 30, B = 30, GAP = 0, n = pts.length, gw = (W - L - R) / n, bw = Math.max(8, Math.min(40, gw * 0.6));
+    var box = svg.parentNode, W = box.clientWidth || 800, H = Math.max(300, box.clientHeight || 380), L = 4, R = 4, T = 30, B = 30, GAP = 0, n = pts.length, gw = (W - L - R) / n, bw = Math.max(8, Math.min(40, gw * 0.6));
     var up = Math.max.apply(null, pts.map(function (p) { return Math.abs(p.net); }).concat([1])) * 1.6, dn = 0; // v99 — แท่งใช้ ~60% ล่าง เส้นยอดรับซื้ออยู่แถบบน
     var ph = H - T - B - GAP, sc = ph / (up + dn), z = T + up * sc, z2 = z + GAP, avg = pts.reduce(function (t, p) { return t + p.net; }, 0) / n;
     function cx(i) { return L + i * gw + gw / 2; }
