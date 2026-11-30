@@ -2883,6 +2883,48 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .sm-row3{grid-template-columns:minmax(0,3fr) minmax(340px,1fr) !important}.sm-t .plus{font-size:13.5px}.sm-pb{width:48px}.sm-t .plus{white-space:nowrap}.sm-row3 .t td{font-size:16px}.sm-t th,.sm-t td{padding-left:6px;padding-right:6px}
 @media(max-width:1600px){.sm-row3{grid-template-columns:minmax(0,1fr) !important}.sm-cr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}.sm-cr .r:nth-child(-n+3){border-top:0}.sm-cr .r.tot{grid-column:1/-1}}
 @media(max-width:860px){.sm-cw{min-height:390px}.sm-row3 .sm-late .sm-sum{grid-template-columns:1fr 1fr !important}.es-svg .sm-xl{font-size:11px}.es-svg .sm-bt{font-size:11px}.sm-cr{grid-template-columns:1fr}.sm-cr .r:nth-child(-n+3){border-top:1px solid var(--line)}.sm-cr .r:first-child{border-top:0}}
+
+/* v135 · การ์ดแยกแคมเปญ (หน้าสรุปผล) */
+.sm-camp{margin-top:20px}.sm-cpt{overflow-x:auto}
+.sm-cpt .h,.sm-cpt .rw{display:grid;grid-template-columns:minmax(110px,1.1fr) repeat(2,minmax(80px,.8fr)) minmax(130px,1.2fr) repeat(3,minmax(80px,.8fr)) minmax(170px,1.5fr);gap:12px;align-items:center;min-width:960px}
+.sm-cpt .h{font-size:15px;color:var(--text-3);padding-bottom:10px;border-bottom:1px solid var(--line)}.sm-cpt .h span:not(:first-child){text-align:right}
+.sm-cpt .rw{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;font-variant-numeric:tabular-nums}.sm-cpt .rw>div:not(:first-child){text-align:right;white-space:nowrap}
+.sm-cpt .n{font-weight:500;font-size:18px}.sm-cpt .rw.ot .n{color:var(--text-3)}.sm-cpt .net{font-weight:600}.sm-cpt .net.neg{color:var(--bad)}
+.sm-cpt .gr-mo{font-size:12.5px;padding:2px 9px;margin-left:8px;vertical-align:1px}
+.sm-cpt .rw.tot{background:var(--bg-soft);border-radius:12px;border:0;padding:14px 12px;font-weight:600;margin-top:6px}
+
+/* v136 · การ์ดค่า Ads ลงไปที่สินค้าไหน */
+.sm-share{margin-top:20px}.sm-shb{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:center;max-width:1100px}
+.sm-dn{position:relative;width:260px;height:260px}.sm-dn svg{width:100%;height:100%;display:block}.sm-dn .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 40px}
+.sm-dn .c b{font-size:52px;font-weight:600;color:#c2410c;line-height:1}.sm-dn .c span{font-size:17px;color:var(--text-2);margin-top:4px}.sm-dn .c small{font-size:14.5px;color:var(--text-3);margin:2px auto 0;max-width:130px;line-height:1.35}
+.sm-shl .hh,.sm-shl .rw{display:grid;grid-template-columns:30px minmax(0,1fr) 90px 130px;gap:12px;align-items:center}
+.sm-shl .hh{font-size:15px;color:var(--text-3);padding-bottom:6px}.sm-shl .hh span:nth-child(n+3){text-align:right}
+.sm-shl .rw{padding:12px 0;border-top:1px solid var(--line)}.sm-shl .rw i{width:26px;height:10px;border-radius:6px}
+.sm-shl .n{font-size:19px;font-weight:500}.sm-shl .n small{display:block;font-size:15px;color:var(--text-3);font-weight:400}
+.sm-shl .v{font-size:23px;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.sm-shl .rw.on .n,.sm-shl .rw.on .v{color:#c2410c}
+.sm-shl .v2{text-align:right;font-size:20px;font-weight:600;white-space:nowrap}.sm-shl .v2 small{display:block;font-size:14.5px;font-weight:400;color:var(--text-3)}.sm-shl .v2.g{color:var(--good)}.sm-shl .v2.bd{color:var(--bad)}
+@media(max-width:700px){.sm-shb{grid-template-columns:1fr;justify-items:center;gap:20px}.sm-shl{width:100%}.sm-shl .hh,.sm-shl .rw{grid-template-columns:24px minmax(0,1fr) 64px 100px}}
+
+/* v137 · การ์ดเสริมในคอลัมน์ขวา หน้าสรุปผล */
+.sm-right>.sm-in{margin-top:0;flex:none}.sm-right{gap:20px}
+.sm-in.sm-share .sm-shb{grid-template-columns:200px minmax(0,1fr);gap:28px;max-width:none}.sm-in .sm-dn{width:200px;height:200px}.sm-in .sm-dn .c b{font-size:40px}.sm-in .sm-dn .c span{font-size:15.5px}.sm-in .sm-dn .c small{font-size:13px;max-width:110px}
+.sm-in.sm-share .sm-shl .rw{padding:8px 0}.sm-in.sm-share .sm-shl .n{font-size:17px;display:flex;gap:10px;align-items:baseline}.sm-in.sm-share .sm-shl .n small{display:inline;font-size:14.5px}.sm-in.sm-share .sm-shl .v{font-size:20px}.sm-in.sm-share .sm-shl .v2{font-size:18px;display:flex;gap:8px;justify-content:flex-end;align-items:baseline}.sm-in.sm-share .sm-shl .v2 small{display:inline;font-size:13.5px}
+.sm-in.sm-share .sm-shl .hh,.sm-in.sm-share .sm-shl .rw{grid-template-columns:26px minmax(0,1fr) 70px 190px}
+.sm-in.sm-camp .sm-cpt .h,.sm-in.sm-camp .sm-cpt .rw{min-width:0;grid-template-columns:minmax(90px,1fr) minmax(60px,.7fr) minmax(56px,.6fr) minmax(110px,1.1fr) minmax(56px,.6fr) minmax(48px,.5fr) minmax(64px,.7fr) minmax(150px,1.4fr);gap:10px}
+.sm-in.sm-camp .sm-cpt .h{font-size:14.5px}.sm-in.sm-camp .sm-cpt .rw{font-size:16px;padding:9px 0}.sm-in.sm-camp .sm-cpt .rw.tot{padding:10px}
+@media(max-width:860px){.sm-in.sm-share .sm-shb{grid-template-columns:1fr;justify-items:center}.sm-in .sm-shl{width:100%}.sm-in.sm-share .sm-shl .hh,.sm-in.sm-share .sm-shl .rw{grid-template-columns:22px minmax(0,1fr) 54px 120px}.sm-in.sm-share .sm-shl .v2 small{display:none}.sm-in.sm-camp .sm-cpt .h,.sm-in.sm-camp .sm-cpt .rw{min-width:820px}}
+
+/* v137 · แถวสินค้า: ค่า Ads ลงไปที่สินค้าไหน + แยกหมวดสินค้า */
+.sm-row4{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:stretch}.sm-row4>.card{margin-top:0}
+.sm-row4 .sm-shb{grid-template-columns:220px minmax(0,1fr);gap:28px;max-width:none}.sm-row4 .sm-dn{width:220px;height:220px}.sm-row4 .sm-dn .c b{font-size:44px}
+.sm-row4 .sm-cr{display:flex;flex-direction:column}.sm-row4 .sm-cr .r{border-top:1px solid var(--line)}.sm-row4 .sm-cr .r:first-child{border-top:0}
+.sm-row3.one{grid-template-columns:minmax(0,1fr) !important}.sm-row4 .sm-share{display:flex;flex-direction:column}.sm-row4 .sm-shb{flex:1;align-content:center}
+@media(max-width:1300px){.sm-row4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.sm-row4 .sm-shb{grid-template-columns:1fr;justify-items:center}.sm-row4 .sm-shl{width:100%}.sm-row4 .sm-cr{grid-template-columns:1fr}}
+
+/* v137 · ค่า Ads ลงไปที่สินค้าไหน แทนที่แยกหมวดสินค้า (ข้างตารางย้อนหลัง 7 วัน) */
+.sm-row3>.sm-share{margin-top:0;display:flex;flex-direction:column}.sm-row3>.sm-share .sm-shb{max-width:none}
+@media(min-width:1601px){.sm-row3>.sm-share .sm-shb{grid-template-columns:1fr;justify-items:center;gap:22px;flex:1;align-content:start}.sm-row3>.sm-share .sm-shl{width:100%}.sm-row3>.sm-share .sm-dn{width:220px;height:220px}.sm-row3>.sm-share .sm-shl .hh,.sm-row3>.sm-share .sm-shl .rw{grid-template-columns:26px minmax(0,1fr) 64px 110px}}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -7736,13 +7778,53 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
         })()
         : '<div class="empty">ยังไม่มีเคสหรือเครื่องที่รับซื้อในช่วงนี้</div>') +
       '</div>';
+    /* v135 · สรุปแยกแคมเปญ (แบบ B) · ค่า Ads / Conversion จาก Google Ads ตามชื่อแคมเปญ · เคส / ปิด / ส่วนต่าง ตามหมวดสินค้า */
+    var CPG = [['iphone', 'iPhone'], ['macbook', 'MacBook'], ['notebook', 'Notebook'], ['computer', 'Computer']], cpMap = C.catMap(S.data);
+    var cpAgg = function (a, b) { var o = {}; CPG.concat([['other', 'อื่น ๆ']]).forEach(function (c) { o[c[0]] = { k: c[0], n: c[1], ads: 0, conv: 0, est: 0, cl: 0, diff: 0 }; });
+      var kk = function (k) { return o[k] ? k : 'other'; };
+      (S.data.gads || []).forEach(function (g) { if (g.date < a || g.date > b) return; var t = o[kk(C.adCat(cpMap, 'g', g.campaign, ''))]; t.ads += +g.cost || 0; t.conv += +g.conversions || 0; });
+      (S.data.estimates || []).forEach(function (e) { if (e.date && e.date >= a && e.date <= b) o[kk(C.prodCat(e.category, e.detail).k)].est++; });
+      sumDeals().forEach(function (d) { if (d.date < a || d.date > b) return; var t = o[kk(C.prodCat(d.cat, d.detail).k)]; t.cl++; t.diff += d.diff; });
+      Object.keys(o).forEach(function (k) { o[k].net = o[k].diff - o[k].ads; }); return o; };
+    var cpN = cpAgg(r[0], r[1]), cpP = cpAgg(pr[0], pr[1]);
+    var cpMo = function (v, p, bad) { if (!p || !isFinite(v)) return ''; var d = (v - p) / Math.abs(p) * 100; if (Math.abs(d) < 1) return '<span class="gr-mo k">ทรงตัว</span>'; var g = bad ? d < 0 : d > 0; return '<span class="gr-mo ' + (g ? 'g' : 'r') + '">' + (d > 0 ? '▲ ' : '▼ ') + (Math.abs(d) >= 10 ? Math.round(Math.abs(d)) : Math.abs(d).toFixed(1)) + '%</span>'; };
+    var cpRows = CPG.map(function (c) { return cpN[c[0]]; }).sort(function (p, q) { return q.net - p.net; });
+    var cpO = cpN.other; if (cpO.ads || cpO.est || cpO.cl) cpRows.push(cpO);
+    var cpT = cpRows.reduce(function (t, x) { ['ads', 'conv', 'est', 'cl', 'diff', 'net'].forEach(function (f) { t[f] += x[f]; }); return t; }, { n: 'รวม', ads: 0, conv: 0, est: 0, cl: 0, diff: 0, net: 0 });
+    var cpRow = function (x, tot) { var p = cpP[x.k];
+      return '<div class="rw' + (tot ? ' tot' : '') + (x.k === 'other' ? ' ot' : '') + '"><div class="n">' + x.n + '</div><div>' + bt(x.ads) + '</div><div>' + bt(x.conv) + '</div>' +
+        '<div>' + (x.conv ? bt(x.ads / x.conv) : '–') + (!tot && p && p.conv && x.conv ? cpMo(x.ads / x.conv, p.ads / p.conv, 1) : '') + '</div>' +
+        '<div>' + F.int(x.est) + '</div><div>' + F.int(x.cl) + '</div><div>' + (x.cl ? bt(x.ads / x.cl) : '–') + '</div>' +
+        '<div class="net' + (x.net < 0 ? ' neg' : '') + '">' + bt(x.net) + (!tot && p ? cpMo(x.net, p.net) : '') + '</div></div>'; };
+    var campSub = (sf.m === 'd' ? thBE(r[0]) : thBE(r[0], true) + ' – ' + thBE(r[1])) + ' · ▲▼ เทียบ' + (sf.m === 'd' ? 'วันก่อนหน้า' : 'ช่วงก่อน');
+    var campBody = '<div class="sm-cpt"><div class="h"><span>แคมเปญ</span><span>ค่า Ads</span><span>Conversion</span><span>Cost / conv.</span><span>เคสประเมิน</span><span>ปิดได้</span><span>฿ ต่อตัว</span><span>หลังหักค่า Ads</span></div>' +
+      cpRows.map(function (x) { return cpRow(x); }).join('') + cpRow(cpT, 1) + '</div>';
+    var campHtml = '<div class="card sm-camp"><div class="card-head"><div><h2 class="card-title">แยกแคมเปญ</h2><div class="card-sub">' + campSub + '</div></div></div>' + campBody + '</div>';
+    /* v136 · ค่า Ads ลงไปที่สินค้าไหน (วง + สัดส่วนค่า Ads เทียบส่วนต่าง) */
+    var shCol = ['#e05a26', '#2b2f45', '#565d7a', '#8a8fa8', '#c5c8d4'];
+    var shL = CPG.map(function (c) { return cpN[c[0]]; }).sort(function (p, q) { return q.ads - p.ads; }).concat([cpN.other]);
+    var shA = shL.reduce(function (t, x) { return t + x.ads; }, 0), shD = shL.reduce(function (t, x) { return t + Math.max(0, x.diff); }, 0);
+    var shPa = function (x) { return shA ? x.ads / shA * 100 : 0; }, shPd = function (x) { return shD ? Math.max(0, x.diff) / shD * 100 : 0; };
+    var shDonut = (function () { var r = 100, L = 2 * Math.PI * r, g = 16, a0 = 0, o = ''; shL.forEach(function (x, i) { if (!x.ads) return; var len = x.ads / shA * L; o += '<circle cx="130" cy="130" r="' + r + '" fill="none" stroke="' + shCol[i] + '" stroke-width="22" stroke-linecap="round" stroke-dasharray="' + Math.max(len - g, 1).toFixed(1) + ' ' + L.toFixed(1) + '" stroke-dashoffset="' + (-(a0 + g / 2)).toFixed(1) + '" transform="rotate(-90 130 130)"/>'; a0 += len; }); return o; })();
+    var shTop = shL[0];
+    var shareSub = (sf.m === 'd' ? thBE(r[0]) : thBE(r[0], true) + ' – ' + thBE(r[1])) + ' · ลงเงินเทียบกับส่วนต่างที่ได้กลับ';
+    var shareBody = (shA ? '<div class="sm-shb"><div class="sm-dn"><svg viewBox="0 0 260 260">' + shDonut + '</svg><div class="c"><b>' + Math.round(shPa(shTop)) + '%</b><span>' + shTop.n + '</span>' + (shD ? '<small>ได้คืน ' + Math.round(shPd(shTop)) + '% ของส่วนต่าง</small>' : '') + '</div></div>' +
+        '<div class="sm-shl"><div class="hh"><span></span><span>สินค้า</span><span>ค่า Ads</span><span>ส่วนต่าง</span></div>' +
+        shL.map(function (x, i) { var pa = shPa(x), pd = shPd(x), k = x.diff < 0 ? 'bd' : pd > pa ? 'g' : pd < pa - 5 ? 'bd' : '', t = x.diff < 0 ? 'ขาดทุน' : pd > pa ? 'ได้คืนมากกว่า' : pd < pa - 5 ? 'ยังไม่คุ้ม' : 'พอ ๆ กัน';
+          if (!x.ads && !x.diff) return '';
+          return '<div class="rw' + (i === 0 ? ' on' : '') + '"><i style="background:' + shCol[i] + '"></i><div class="n">' + x.n + '<small>฿' + bt(x.ads) + '</small></div><div class="v">' + Math.round(pa) + '%</div><div class="v2 ' + k + '">' + (x.diff < 0 ? '–' : Math.round(pd) + '%') + '<small>' + t + '</small></div></div>'; }).join('') +
+        '</div></div>' : '<div class="empty">ยังไม่มีค่า Ads ในช่วงนี้</div>');
+    var shareHtml = '<div class="card sm-share"><div class="card-head"><div><h2 class="card-title">ค่า Ads ลงไปที่สินค้าไหน</h2><div class="card-sub">' + shareSub + '</div></div></div>' + shareBody + '</div>';
     var smTot = function (k) { return pts.reduce(function (t, p) { return t + (p[k] || 0); }, 0); }, tN = smTot('net'), tD = smTot('diff'), tA = smTot('ads');
+    /* v137 · รวมในหน้าเดียว: ขวา = กราฟ + การ์ดเสริม · ล่าง = อีกการ์ด */
+    var smLay = /lay=1/.test(location.search) ? 1 : 2;
     html += '<div class="sm-right"><div class="card sm-chart"><div class="sm-chd"><div><h2 class="card-title">' + (sf.m === 'd' ? '14 วันล่าสุด' : sf.m === 'w' ? '12 สัปดาห์ล่าสุด' : '12 เดือนล่าสุด') + '</h2><div class="card-sub">เหลือหลังหักค่า Ads</div>' +
       '<div class="sm-big">' + F.int(Math.round(tN)) + '<small>บาท · เฉลี่ย ' + F.int(Math.round(tN / pts.length)) + ' / ' + (sf.m === 'd' ? 'วัน' : sf.m === 'w' ? 'สัปดาห์' : 'เดือน') + '</small></div></div>' +
       '<div class="sm-box"><div>ยอดส่วนต่าง<b>' + F.int(Math.round(tD)) + '</b></div><div>ค่า Ads<b>' + F.int(Math.round(tA)) + (tD > 0 ? ' <small>(' + (tA / tD * 100).toFixed(1) + '%)</small>' : '') + '</b></div><div>ปิดได้<b>' + F.int(smTot('closed')) + ' ตัว</b></div></div></div>' +
       '<div class="es-lg es-lg2 sm-lg"><span><i class="a"></i>เหลือหลังหักค่า Ads</span><span><i class="sm-bli"></i>จำนวนที่รับซื้อ (เครื่อง)</span><span><i class="sm-avgi"></i>ค่าเฉลี่ย</span></div>' +
-      '<div class="es-cw sm-cw"><svg class="es-svg" id="smCh"></svg><div class="es-tip" id="smTip"></div></div></div></div></div>' +
-      '<div class="sm-row3">' + lateHtml + catHtml + '</div>';
+      '<div class="es-cw sm-cw"><svg class="es-svg" id="smCh"></svg><div class="es-tip" id="smTip"></div></div></div>' +
+      (smLay === 1 ? shareHtml.replace('card sm-share', 'card sm-share sm-in') : campHtml.replace('card sm-camp', 'card sm-camp sm-in')) + '</div></div>' +
+      (smLay === 1 ? campHtml + '<div class="sm-row3">' + lateHtml + catHtml + '</div>' : '<div class="sm-row3">' + lateHtml + shareHtml + '</div>');
     $('#page').innerHTML = html;
     S.drawCharts = function () { smChart($('#smCh'), $('#smTip'), pts); };
     S.drawCharts();
