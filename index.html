@@ -3058,6 +3058,13 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .es-st{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#e4e4ea;color:#3b3b48;white-space:nowrap}.es-st.ok{background:#00a844;color:#fff}
 .es-more{margin:12px auto 0;display:block}
 @media(max-width:700px){.es-mr{grid-template-columns:minmax(0,1fr) 80px}.es-mr .b{display:none}}
+/* v151 · หน้าสรุปผล: 3 กราฟ ค่า Ads → เคส → ของที่ได้ (เลือกช่วงเวลาเอง) */
+.si-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px;min-width:0}.si-f{min-width:0;max-width:100%}.si-f .chip-group{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+.si-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}.si-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.si-c .card-sub{margin-bottom:10px}.si-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:14.5px;color:var(--text-2);margin-bottom:6px}.si-lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.si-cw{overflow-x:auto}.si-cw svg{display:block;width:100%;height:auto;min-width:560px;font-family:inherit}
+.si-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:1100px){.si-g2{grid-template-columns:minmax(0,1fr)}}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -8084,12 +8091,67 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       '<div class="es-cw sm-cw"><svg class="es-svg" id="smCh"></svg><div class="es-tip" id="smTip"></div></div></div>' +
       (smLay === 1 ? shareHtml.replace('card sm-share', 'card sm-share sm-in') : campHtml.replace('card sm-camp', 'card sm-camp sm-in')) + '</div></div>' +
       (smLay === 1 ? campHtml + '<div class="sm-row3">' + lateHtml + catHtml + '</div>' : '<div class="sm-row3">' + lateHtml + shareHtml + '</div>');
+    /* v151 · 3 กราฟ: สัดส่วนค่า Ads เทียบยอดรับซื้อ · อัตราปิด · ค่า Ads ต่อเครื่อง — เลือกช่วงเวลาอิสระ */
+    var si = S.siR || (S.siR = { p: 'month', from: '', to: '' });
+    if (si.p !== 'custom') { var siPR = C.presetRange(si.p, S.data, today()); si.from = siPR.from; si.to = siPR.to; }
+    if (si.from > si.to) { var siSw = si.from; si.from = si.to; si.to = siSw; }
+    var siA = cpAgg(si.from, si.to), siK = CPG.map(function (c) { return c[0]; }).concat(['other']).filter(function (k) { var o = siA[k]; return o.ads || o.est || o.cl || o.b; });
+    var siN = function (k) { return siA[k].n; }, siT = siK.reduce(function (t, k) { var o = siA[k]; t.ads += o.ads; t.b += o.b; t.est += o.est; t.cl += o.cl; t.conv += o.conv; return t; }, { ads: 0, b: 0, est: 0, cl: 0, conv: 0 });
+    var siAx = function (W, H, L, R, B, T, mx, step, fmt) { var o = ''; for (var v = 0; v <= mx + 1e-9; v += step) { var y = T + (H - T - B) * (1 - v / mx); o += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#ececf1"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" fill="#8a8a99">' + fmt(v) + '</text>'; } return o; };
+    var siLb = function (x, y, t, c) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="' + (c || '#1c1c24') + '">' + t + '</text>'; };
+    var siXl = function (x, y, t, rot) { return rot ? '<text transform="translate(' + x + ' ' + y + ') rotate(-30)" text-anchor="end" font-size="12" fill="#5b5b6b">' + esc(t) + '</text>' : '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="12.5" fill="#5b5b6b">' + esc(t) + '</text>'; };
+    var siNice = function (v, st) { return Math.max(st, Math.ceil(v / st) * st); };
+    var siG1 = '', siG2 = '', siG3 = '';
+    if (siK.length && (siT.ads || siT.b)) {
+      var W1 = 1300, H1 = 300, L1 = 46, B1 = 34, T1 = 22, gw1 = (W1 - L1 - 10) / siK.length, pa = siK.map(function (k) { return siT.ads ? siA[k].ads / siT.ads * 100 : 0; }), pb = siK.map(function (k) { return siT.b ? siA[k].b / siT.b * 100 : 0; });
+      var mx1 = siNice(Math.max.apply(null, pa.concat(pb)), 10), y1 = function (v) { return T1 + (H1 - T1 - B1) * (1 - v / mx1); };
+      siG1 = '<svg viewBox="0 0 ' + W1 + ' ' + H1 + '">' + siAx(W1, H1, L1, 10, B1, T1, mx1, 10, function (v) { return v + '%'; });
+      siK.forEach(function (k, i) { var x = L1 + gw1 * i + gw1 / 2, bw = Math.min(46, gw1 * 0.3);
+        siG1 += '<rect x="' + (x - bw - 2) + '" y="' + y1(pa[i]) + '" width="' + bw + '" height="' + (y1(0) - y1(pa[i])) + '" rx="5" fill="#e05a26"/><rect x="' + (x + 2) + '" y="' + y1(pb[i]) + '" width="' + bw + '" height="' + (y1(0) - y1(pb[i])) + '" rx="5" fill="#3b3b48"/>' +
+          siLb(x - bw / 2 - 2, y1(pa[i]) - 6, Math.round(pa[i]) + '%', '#c2410c') + siLb(x + bw / 2 + 2, y1(pb[i]) - 6, Math.round(pb[i]) + '%') + siXl(x, H1 - 10, siN(k)); });
+      siG1 += '</svg>';
+    }
+    var siR2 = siK.filter(function (k) { return siA[k].est; });
+    if (siR2.length) {
+      var W2 = 640, H2 = 320, L2 = 42, B2 = 64, T2 = 22, gw2 = (W2 - L2 - 10) / siR2.length, rr = siR2.map(function (k) { return siA[k].cl / siA[k].est * 100; }), avg2 = siT.est ? siT.cl / siT.est * 100 : 0;
+      var mx2 = siNice(Math.max.apply(null, rr.concat([avg2])) * 1.1, 10), y2 = function (v) { return T2 + (H2 - T2 - B2) * (1 - Math.min(v, mx2) / mx2); };
+      siG2 = '<svg viewBox="0 0 ' + W2 + ' ' + H2 + '">' + siAx(W2, H2, L2, 10, B2, T2, mx2, mx2 > 60 ? 20 : 10, function (v) { return v + '%'; });
+      siR2.forEach(function (k, i) { var x = L2 + gw2 * i + gw2 / 2, bw = Math.min(40, gw2 * 0.55), lo = rr[i] < 20;
+        siG2 += '<rect x="' + (x - bw / 2) + '" y="' + y2(rr[i]) + '" width="' + bw + '" height="' + (y2(0) - y2(rr[i])) + '" rx="5" fill="' + (lo ? '#e05a26' : '#3b3b48') + '"/>' + siLb(x, y2(rr[i]) - 6, Math.round(rr[i]) + '%', lo ? '#c2410c' : '') +
+          '<text x="' + x + '" y="' + (y2(0) - 6) + '" text-anchor="middle" font-size="11" fill="#fff">' + siA[k].cl + '/' + siA[k].est + '</text>' + siXl(x, H2 - B2 + 16, siN(k), 1); });
+      siG2 += '<line x1="' + L2 + '" x2="' + (W2 - 10) + '" y1="' + y2(avg2) + '" y2="' + y2(avg2) + '" stroke="#8a8a99" stroke-dasharray="5 4"/></svg>';
+    }
+    var siR3 = siK.filter(function (k) { return siA[k].ads && siA[k].cl; });
+    if (siR3.length) {
+      var W3 = 640, H3 = 320, L3 = 50, R3 = 14, B3 = 64, T3 = 24, gw3 = (W3 - L3 - R3) / siR3.length, cu = siR3.map(function (k) { return siA[k].ads / siA[k].cl; }), cc = siR3.map(function (k) { return siA[k].conv ? siA[k].ads / siA[k].conv : null; });
+      var avg3 = siR3.reduce(function (t, k) { return t + siA[k].ads; }, 0) / siR3.reduce(function (t, k) { return t + siA[k].cl; }, 0), mx3 = siNice(Math.max.apply(null, cu) * 1.75, 400), st3 = mx3 / 4, y3 = function (v) { return T3 + (H3 - T3 - B3) * (1 - v / mx3); };
+      var ccV = cc.filter(function (v) { return v != null; }), ccMx = Math.max.apply(null, ccV.concat([1])), ccMn = Math.min.apply(null, ccV.concat([ccMx])), y3b = function (v) { return T3 + 6 + 60 * (1 - (v - ccMn) / ((ccMx - ccMn) || 1)); };
+      siG3 = '<svg viewBox="0 0 ' + W3 + ' ' + H3 + '">' + siAx(W3, H3, L3, R3, B3, T3, mx3, st3, function (v) { return F.int(Math.round(v)); });
+      siR3.forEach(function (k, i) { var x = L3 + gw3 * i + gw3 / 2, bw = Math.min(40, gw3 * 0.55), hi = cu[i] > avg3;
+        siG3 += '<rect x="' + (x - bw / 2) + '" y="' + y3(cu[i]) + '" width="' + bw + '" height="' + (y3(0) - y3(cu[i])) + '" rx="5" fill="' + (hi ? '#e05a26' : '#3b3b48') + '"/>' + siLb(x, y3(cu[i]) - 6, F.int(Math.round(cu[i])), hi ? '#c2410c' : '') + siXl(x, H3 - B3 + 16, siN(k), 1); });
+      siG3 += '<line x1="' + L3 + '" x2="' + (W3 - R3) + '" y1="' + y3(avg3) + '" y2="' + y3(avg3) + '" stroke="#8a8a99" stroke-dasharray="5 4"/>';
+      var ccPts = []; cc.forEach(function (v, i) { if (v != null) ccPts.push([L3 + gw3 * i + gw3 / 2, y3b(v), v]); });
+      if (ccPts.length) siG3 += '<polyline points="' + ccPts.map(function (q) { return q[0] + ',' + q[1]; }).join(' ') + '" fill="none" stroke="#00a844" stroke-width="2.5"/>' + ccPts.map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" fill="#fff" stroke="#00a844" stroke-width="2"/><text x="' + q[0] + '" y="' + (q[1] - 8) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#00a844">' + F.int(Math.round(q[2])) + '</text>'; }).join('');
+      siG3 += '</svg>';
+    }
+    var siEmpty = '<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>';
+    var siHtml = '<div class="si-wrap"><div class="si-bar"><div><h2 class="card-title">ค่า Ads → เคส → ของที่ได้</h2><div class="card-sub">' + F.thRange(si.from, si.to) + ' · ค่า Ads = Google Ads · สินค้านอก 5 หมวดหลักรวมเป็น "อื่น ๆ"</div></div>' +
+      '<div class="si-f"><div class="chip-group">' + [['7d', '7 วัน'], ['30d', '30 วัน'], ['month', 'เดือนนี้'], ['lastmonth', 'เดือนก่อน'], ['3m', '3 เดือน'], ['custom', 'กำหนดเอง']].map(function (q) { return '<button data-sir="' + q[0] + '" class="' + (si.p === q[0] ? 'on' : '') + '">' + q[1] + '</button>'; }).join('') + '</div>' +
+      (si.p === 'custom' ? '<input type="date" class="field-inline" id="siF" value="' + si.from + '"><span class="muted">–</span><input type="date" class="field-inline" id="siT" value="' + si.to + '">' : '') + '</div></div>' +
+      '<div class="card si-c"><h2 class="card-title">สัดส่วนค่า Ads เทียบยอดรับซื้อ</h2><div class="card-sub">% ของค่า Google Ads ทั้งหมด เทียบ % ของยอดรับซื้อทั้งหมด · ทั้งหมด: ค่า Ads = ' + (siT.b ? (siT.ads / siT.b * 100).toFixed(1) + '%' : '–') + ' ของยอดรับซื้อ</div>' +
+        '<div class="si-lg"><span><i style="background:#e05a26"></i>% ค่า Ads</span><span><i style="background:#3b3b48"></i>% ยอดรับซื้อ</span></div><div class="si-cw">' + (siG1 || siEmpty) + '</div></div>' +
+      '<div class="si-g2"><div class="card si-c"><h2 class="card-title">อัตราปิด (ปิดได้ ÷ เคสประเมิน)</h2><div class="card-sub">เส้นประ = เฉลี่ย ' + (siT.est ? Math.round(siT.cl / siT.est * 100) + '%' : '–') + ' · สีส้ม = ต่ำกว่า 20% · ตัวเลขในแท่ง = ปิดได้ / เคส</div><div class="si-cw">' + (siG2 || siEmpty) + '</div></div>' +
+        '<div class="card si-c"><h2 class="card-title">ค่า Ads ต่อเครื่องที่รับได้จริง</h2><div class="card-sub">แท่ง = ค่า Ads ÷ เครื่องที่ปิดได้ · เส้นประ = เฉลี่ย ' + (siR3.length ? F.int(Math.round(siR3.reduce(function (t, k) { return t + siA[k].ads; }, 0) / siR3.reduce(function (t, k) { return t + siA[k].cl; }, 0))) : '–') + ' บาท</div>' +
+        '<div class="si-lg"><span><i style="background:#3b3b48"></i>ค่า Ads / เครื่อง</span><span><i style="background:#e05a26"></i>เกินเฉลี่ย</span><span><i style="background:#00a844;height:4px;width:20px;vertical-align:3px"></i>Cost / conv.</span></div><div class="si-cw">' + (siG3 || siEmpty) + '</div></div></div></div>';
+    html += siHtml;
     $('#page').innerHTML = html;
     S.drawCharts = function () { smChart($('#smCh'), $('#smTip'), pts); };
     S.drawCharts();
     Charts.countUp($('#page'));
     $$('[data-sm]').forEach(function (b) { b.onclick = function () { sf.m = b.dataset.sm; pageSum(); }; });
     $$('[data-shr]').forEach(function (b) { b.onclick = function () { S.shR = b.dataset.shr; pageSum(); }; });
+    $$('[data-sir]').forEach(function (b) { b.onclick = function () { var y = window.scrollY; S.siR.p = b.dataset.sir; if (b.dataset.sir === 'custom' && !S.siR.from) { S.siR.to = today(); S.siR.from = C.addDays(today(), -29); } pageSum(); window.scrollTo(0, y); }; });
+    if ($('#siF')) { $('#siF').onchange = function () { if (this.value) { var y = window.scrollY; S.siR.from = this.value; pageSum(); window.scrollTo(0, y); } }; $('#siT').onchange = function () { if (this.value) { var y = window.scrollY; S.siR.to = this.value; pageSum(); window.scrollTo(0, y); } }; }
     $$('[data-sn]').forEach(function (b) { b.onclick = function () { var n = Number(b.dataset.sn); sf.d = sf.m === 'd' ? C.addDays(sf.d, n) : sf.m === 'w' ? C.addDays(sf.d, 7 * n) : C.iso(new Date(Number(sf.d.slice(0, 4)), Number(sf.d.slice(5, 7)) - 1 + n, 1)); pageSum(); }; });
     $('#smD').onchange = function () { if (this.value) { sf.d = this.value; pageSum(); } };
     $$('tr.sm-row.click').forEach(function (t) { t.onclick = function () { S.smOpen[t.dataset.sd] = !S.smOpen[t.dataset.sd]; pageSum(); }; });
