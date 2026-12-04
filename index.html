@@ -3047,6 +3047,17 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .byl-tef{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding-top:14px}.byl-tef .muted{margin-right:auto;font-size:14px}
 #bylCancel{background:#f3f3f6!important;color:#3b3b48!important;box-shadow:none!important;border:0}
 @media(max-width:700px){.byl-hd{grid-template-columns:minmax(0,1fr)}.byl-r{grid-template-columns:40px minmax(0,1fr) auto}.byl-r .bl{grid-column:1/-1;grid-row:2}.byl-hd b{font-size:26px}.byl-teh,.byl-ter{grid-template-columns:minmax(0,1fr) 80px 80px}}
+/* v150 · เคสประเมิน: รุ่นที่ส่งประเมิน + รายการเคส */
+.es-dt .by-scr{max-height:520px}
+.es-mr{display:grid;grid-template-columns:minmax(0,1fr) 140px 90px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.es-mr:last-child{border:0}
+.es-mr .n{font-size:15.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.es-mr .n small{display:block;font-size:13px;color:var(--text-3)}
+.es-mr .b i{display:block;height:12px;border-radius:6px;background:#3b3b48;position:relative;overflow:hidden;min-width:6px}.es-mr .b u{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#eb6e28,#d03f22)}
+.es-mr .v{text-align:right;font-size:14px;color:var(--text-2)}.es-mr .v b{font-size:18px;font-weight:600;color:var(--text)}.es-mr .v small{display:block;font-size:12.5px;color:var(--text-3)}
+.es-er{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.es-er:last-of-type{border-bottom:0}
+.es-er .t{font-size:14px;color:var(--text-3);font-variant-numeric:tabular-nums;line-height:1.35}.es-er .m{font-size:15.5px;min-width:0;overflow-wrap:anywhere}.es-er .m small{display:block;font-size:13px;color:var(--text-3);margin-top:2px}.es-er .m i{font-style:normal}
+.es-st{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#e4e4ea;color:#3b3b48;white-space:nowrap}.es-st.ok{background:#00a844;color:#fff}
+.es-more{margin:12px auto 0;display:block}
+@media(max-width:700px){.es-mr{grid-template-columns:minmax(0,1fr) 80px}.es-mr .b{display:none}}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -7447,6 +7458,17 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       '<div class="es-cw"><svg class="es-svg" id="esHero"></svg><div class="es-tip" id="esTipH"></div></div>' +
       '<div class="es-lg es-lg2"><span><i class="a"></i>' + (CMP ? 'ช่วงนี้' : 'เคส') + '</span>' + (CMP ? '<span><i class="es-pv"></i>' + cfg.prev + '</span>' : '') + '<span><i class="avg"></i>ค่าเฉลี่ย/' + (hourly ? 'ชั่วโมง' : 'วัน') + '</span></div>' +
       '<div class="es-stats" id="esStats"></div></section>';
+    /* v150 · รายละเอียดเคส: ลูกค้าส่งประเมินสินค้าอะไร (รุ่น / ข้อความที่ทีมประเมินบันทึก) */
+    var eL = all.filter(function (e) { var s0 = side(e); if (!s0 || s0[0] !== 'n') return false; if (ef.c === 't' && e.hour > curH) return false; return !PROD || (String(e.cat || e.category || '').trim() || 'ไม่ระบุ') === PROD; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.hour || 0) - (a.hour || 0); });
+    var mm = {}; eL.forEach(function (e) { var k = String(e.detail || e.category || '–').trim(), o = mm[k] || (mm[k] = { n: k, c: String(e.cat || e.category || ''), t: 0, cl: 0 }); o.t++; if (e.closed) o.cl++; });
+    var mL = Object.keys(mm).map(function (k) { return mm[k]; }).sort(function (a, b) { return b.t - a.t || b.cl - a.cl; }), mMx = mL.length ? mL[0].t : 1, eLim = ef.lim || 30;
+    html += '<section class="es-g2 mt es-dt"><div class="card"><div class="card-head"><div><h2 class="card-title">รุ่นที่ส่งประเมิน · ' + esc(PROD || 'ทุกสินค้า') + '</h2><div class="card-sub">' + F.int(mL.length) + ' รุ่น · ' + F.int(eL.length) + ' เคส · เรียงตามจำนวนเคส · แท่งส้ม = ปิดได้</div></div></div>' +
+      (mL.length ? '<div class="by-scr es-ml">' + mL.map(function (m) { return '<div class="es-mr"><span class="n">' + esc(m.n) + (PROD ? '' : '<small>' + esc(m.c) + '</small>') + '</span><span class="b"><i style="width:' + (m.t / mMx * 100) + '%"><u style="width:' + (m.t ? m.cl / m.t * 100 : 0) + '%"></u></i></span><span class="v"><b>' + F.int(m.t) + '</b> เคส<small>ปิดได้ ' + F.int(m.cl) + '</small></span></div>'; }).join('') + '</div>' : '<div class="empty">ยังไม่มีเคสในช่วงนี้</div>') + '</div>' +
+      '<div class="card"><div class="card-head"><div><h2 class="card-title">รายการเคสประเมิน</h2><div class="card-sub">ล่าสุดอยู่บนสุด · ข้อความตามที่ทีมประเมินบันทึก</div></div></div>' +
+      (eL.length ? '<div class="by-scr es-el">' + eL.slice(0, eLim).map(function (e) { var st = e.closed ? (e.closeDate && e.closeDate !== e.date ? '<span class="es-st ok">ปิดได้ ' + F.thDate(e.closeDate) + '</span>' : '<span class="es-st ok">ปิดได้</span>') : '<span class="es-st">ยังไม่ปิด</span>';
+          return '<div class="es-er"><span class="t">' + (ef.c === 't' || ef.c === 'd' ? '' : F.thDate(e.date) + '<br>') + (e.hour >= 0 ? ('0' + e.hour).slice(-2) + ':00' : '–') + '</span><span class="m">' + esc(e.detail || e.category || '–') + '<small>' + esc(e.cat || e.category || '') + (e.fb ? ' · <i class="by-ch fb">Facebook</i>' : e.line ? ' · <i class="by-ch ln">LINE</i>' : '') + '</small></span>' + st + '</div>'; }).join('') +
+        (eL.length > eLim ? '<button class="btn es-more" id="esMore">ดูเพิ่ม (' + F.int(eL.length - eLim) + ' เคส)</button>' : '') + '</div>' : '<div class="empty">ยังไม่มีเคสในช่วงนี้</div>') + '</div></section>';
     if (!PROD) {
       html += '<section class="card mt"><div class="card-head"><div><h2 class="card-title">เคสประเมินแยกประเภทสินค้า</h2><div class="card-sub">' + (CMP ? 'แท่งส้ม = ช่วงนี้ · แท่งเทา = ' + cfg.prev + ' · ตัวเลขสีใต้ชื่อ = เปลี่ยนจากช่วงก่อน · ' : 'ตัวเลขใต้ชื่อ = % ของเคสทั้งหมด · ') + 'กดแท่ง = ดูสินค้านั้น</div></div>' + (D.length > 11 ? '<button class="btn ghost sm" id="esAll">' + (ef.all ? 'ย่อเหลือ 10 อันดับ' : 'ดูทั้งหมด ' + D.length + ' ประเภท') + '</button>' : '') + '</div>' +
         (CMP ? '<div class="es-lg"><span><i class="a"></i>ช่วงนี้</span><span><i class="p"></i>' + cfg.prev + '</span></div>' : '') + '<div class="es-cw"><div class="es-scroll"><svg class="es-svg" id="esCat" role="img" aria-label="เคสประเมินแยกประเภทสินค้า"></svg></div><div class="es-tip" id="esTip1"></div></div></section>';
@@ -7508,8 +7530,9 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       $('#epT').onchange = function () { if (this.value) { S.ef.pt = this.value; S.ef.pman = true; pageEst(); } };
       if ($('#epAuto')) $('#epAuto').onclick = function () { S.ef.pman = false; pageEst(); };
     }
+    if ($('#esMore')) $('#esMore').onclick = function () { S.ef.lim = (S.ef.lim || 30) + 50; var y = window.scrollY; pageEst(); window.scrollTo(0, y); };
     if ($('#esAll')) $('#esAll').onclick = function () { S.ef.all = !S.ef.all; pageEst(); };
-    $$('[data-ep]').forEach(function (b) { b.onclick = function () { S.ef.p = b.dataset.ep; var y = window.scrollY; pageEst(); if (b.classList.contains('es-pc')) window.scrollTo(0, y); else window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
+    $$('[data-ep]').forEach(function (b) { b.onclick = function () { S.ef.p = b.dataset.ep; S.ef.lim = 30; var y = window.scrollY; pageEst(); if (b.classList.contains('es-pc')) window.scrollTo(0, y); else window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
     if ($('#esDDB')) { $('#esDDB').onclick = function (e) { e.stopPropagation(); $('#esDD').classList.toggle('op'); }; if (!S._esDDdoc) { S._esDDdoc = 1; document.addEventListener('click', function () { var d = $('#esDD'); if (d) d.classList.remove('op'); }); } }
     if ($('#esChipAll')) $('#esChipAll').onclick = function () { S.ef.chipAll = !S.ef.chipAll; var y = window.scrollY; pageEst(); window.scrollTo(0, y); };
     $$('#esCat g.grp').forEach(function (g, i) { g.style.cursor = 'pointer'; g.addEventListener('click', function () { var nm = g.getAttribute('data-n'); if (nm && nm.indexOf('อื่น ๆ (') !== 0) { S.ef.p = nm; pageEst(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }); });
