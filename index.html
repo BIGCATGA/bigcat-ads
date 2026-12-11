@@ -4229,12 +4229,28 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     if (/compc|comset|คอมเซ็ต|คอมพิวเตอร์ตั้งโต๊ะ/.test(s)) return 'computer';
     return '';
   }
+  function guessOther(name) {
+    var s = String(name || '').toLowerCase();
+    if (/applewatch|apple watch/.test(s)) return 'Apple Watch';
+    if (/watch/.test(s)) return 'Smart Watch';
+    if (/smartphone|smart phone|android/.test(s)) return 'Smart Phone';
+    if (/gameconsole|game console|console/.test(s)) return 'Game Console';
+    if (/airpods/.test(s)) return 'AirPods';
+    if (/tablet/.test(s)) return 'Tablet';
+    if (/camera|กล้อง/.test(s)) return 'Digital Camera';
+    if (/monitor/.test(s)) return 'Computer Monitor';
+    return '';
+  }
   function catMap(data) { try { return JSON.parse((data.config && data.config.cat_map) || '{}') || {}; } catch (e) { return {}; } }
   /** หมวดของค่า Ads: override ที่ตั้งไว้ → เดาจากชื่อ (Ad set/โฆษณา ก่อน แล้วแคมเปญ) · ไม่รู้: FB = กระจาย (mixed) · Google = ไม่นับ (none) */
   function adCat(map, platform, campaign, detail) {
     var o = map[platform + '|' + campaign];
     if (o && o !== 'auto') return o;
-    return guessCat(detail) || guessCat(campaign) || (platform === 'f' ? 'mixed' : 'none');
+    /* v154 · Google: แคมเปญ "ขาย" (ไม่ใช่รับซื้อ) = ไม่นับ · สินค้านอก 5 หมวด = 'o:<ประเภท>' */
+    if (platform === 'g' && /ขาย/.test(campaign) && !/รับซื้อ|รับเทิร์น/.test(campaign)) return 'none';
+    var m = guessCat(detail) || guessCat(campaign); if (m) return m;
+    if (platform === 'g') { var ot = guessOther(campaign); if (ot) return 'o:' + ot; }
+    return platform === 'f' ? 'mixed' : 'none';
   }
   /** ค่า Ads Facebook รายวัน: ใช้ข้อมูลรายโฆษณา (FbAds) ก่อน
    *  วัน/แคมเปญไหนยังไม่มีข้อมูลรายโฆษณา → ใช้ค่า Ads รายแคมเปญ (Spend) แทน กันยอดหายช่วงก่อนเริ่มดึงรายโฆษณา */
@@ -4256,13 +4272,13 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     KPI_CATS.forEach(function (c) { cats[c.k] = { fb: 0, gg: 0, fbc: 0, ggc: 0, ufb: 0, ugg: 0, efb: 0, egg: 0, margin: 0 }; });
     fbRows(data, from, to).forEach(function (r) {
       var k = adCat(map, 'f', r.campaign, r.adset + ' ' + r.ad);
-      if (k === 'none') return;
+      if (k === 'none' || String(k).indexOf('o:') === 0) return;
       var t = cats[k] || mixed; t.fb += Number(r.spend) || 0; t.fbc += Number(r.chats) || 0;
     });
     (data.gads || []).forEach(function (r) {
       if (r.date < from || r.date > to) return;
       var k = adCat(map, 'g', r.campaign, '');
-      if (k === 'none') return;
+      if (k === 'none' || String(k).indexOf('o:') === 0) return;
       var t = cats[k] || mixed; t.gg += Number(r.cost) || 0; t.ggc += Number(r.conversions) || 0;
     });
     (data.purchases || []).forEach(function (p) {
@@ -6803,12 +6819,12 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     while (d <= b && guard++ < 400) { dm[d] = { d: d, cv: 0, e: 0, em: 0, s: 0, l: 0 }; days.push(dm[d]); d = C.addDays(d, 1); }
     var pm = {}, P = function (k) { return pm[k] || (pm[k] = { k: k, n: nameOf(k), cv: 0, e: 0, s: 0, l: 0, main: !!MAIN[k] }); };
     var cmap = C.catMap(S.data);
-    (S.data.gads || []).forEach(function (g) { if (!dm[g.date]) return; var k = C.adCat(cmap, 'g', g.campaign, ''); if (!MAIN[k]) return; P(k).cv += +g.conversions || 0; if (!cf.prod || cf.prod === k) dm[g.date].cv += +g.conversions || 0; });
+    var hasC = {}; (S.data.gads || []).forEach(function (g) { if (!dm[g.date]) return; var k = C.adCat(cmap, 'g', g.campaign, ''); if (!MAIN[k] && String(k).indexOf('o:') !== 0) return; hasC[k] = 1; var o = P(k); o.main = true; o.cv += +g.conversions || 0; if (!cf.prod || cf.prod === k) dm[g.date].cv += +g.conversions || 0; });
     (S.data.estimates || []).forEach(function (e) { if (!dm[e.date]) return; var k = keyOf(e), o = P(k), late = e.closed && e.closeDate && e.closeDate > e.date; o.e++; if (e.closed) { if (late) o.l++; else o.s++; }
-      if (cf.prod && cf.prod !== k) return; var z = dm[e.date]; z.e++; if (MAIN[k]) z.em++; if (e.closed) { if (late) z.l++; else z.s++; } });
+      if (cf.prod && cf.prod !== k) return; var z = dm[e.date]; z.e++; if (hasC[k]) z.em++; if (e.closed) { if (late) z.l++; else z.s++; } });
     var PL = Object.keys(pm).map(function (k) { return pm[k]; }).filter(function (o) { return o.e || o.cv; });
     var T = PL.reduce(function (t, o) { t.cv += o.cv; t.e += o.e; t.s += o.s; t.l += o.l; if (o.main) t.em += o.e; return t; }, { cv: 0, e: 0, em: 0, s: 0, l: 0 }), avg = T.e ? (T.s + T.l) / T.e : 0;
-    PL.sort(function (x, y) { var rx = x.e ? (x.s + x.l) / x.e : 9, ry = y.e ? (y.s + y.l) / y.e : 9; return rx - ry || y.e - x.e; });
+    PL.sort(function (x, y) { var rx = x.e ? (x.s + x.l) / x.e : -1, ry = y.e ? (y.s + y.l) / y.e : -1; return ry - rx || y.e - x.e; });
     if (cf.prod && !pm[cf.prod]) cf.prod = '';
     var Ts = days.reduce(function (t, z) { t.cv += z.cv; t.e += z.e; t.em += z.em; t.s += z.s; t.l += z.l; return t; }, { cv: 0, e: 0, em: 0, s: 0, l: 0 });
     var pc = function (x, y) { return y ? Math.round(x / y * 100) + '%' : '–'; }, rc = function (r) { return r == null ? '' : r < avg * 0.8 ? 'lo' : r > avg * 1.2 ? 'hi' : ''; };
@@ -6817,16 +6833,16 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       '<select class="field-inline" id="cohM">' + mOpts + '</select><div class="chip-group">' + [['mm', 'ทั้งเดือน'], ['h1', '1–15'], ['h2', '16–' + Number(mEnd(cf.m).slice(8))]].map(function (q) { return '<button data-cp="' + q[0] + '" class="' + (cf.p === q[0] ? 'on' : '') + '">' + q[1] + '</button>'; }).join('') + '</div>' +
       '<div class="chip-group"><button data-cp="custom" class="' + (cf.p === 'custom' ? 'on' : '') + '">กำหนดเอง</button></div>' +
       (cf.p === 'custom' ? '<input type="date" class="field-inline" id="cohF" value="' + cf.from + '"><span class="muted">–</span><input type="date" class="field-inline" id="cohT" value="' + cf.to + '">' : '<span class="muted">' + F.thRange(cf.from, cf.to) + '</span>') + '</div>';
-    html += '<div class="coh-kpi"><div class="on"><span>Conversion (คนทัก)</span><b>' + F.int(Math.round(T.cv)) + '</b><em>Google Ads · 5 หมวดที่มีแคมเปญ</em></div>' +
-      '<div><span>เคสประเมิน</span><b>' + F.int(T.e) + '</b><em>' + (T.cv ? '5 หมวดหลัก ' + pc(T.em, T.cv) + ' ของคนทัก' : '–') + '</em></div>' +
+    html += '<div class="coh-kpi"><div class="on"><span>Conversion (คนทัก)</span><b>' + F.int(Math.round(T.cv)) + '</b><em>Google Ads · สินค้าที่มีแคมเปญ</em></div>' +
+      '<div><span>เคสประเมิน</span><b>' + F.int(T.e) + '</b><em>' + (T.cv ? 'สินค้าที่มีแคมเปญ ' + pc(T.em, T.cv) + ' ของคนทัก' : '–') + '</em></div>' +
       '<div><span>ปิดได้ (นับตามวันประเมิน)</span><b>' + F.int(T.s + T.l) + '<small>เครื่อง</small></b><em>วันเดียวกัน ' + F.int(T.s) + ' · ตามมาวันหลัง ' + F.int(T.l) + '</em></div>' +
       '<div><span>อัตราปิด</span><b>' + pc(T.s + T.l, T.e) + '</b><em>ปิดได้ ÷ เคสประเมิน</em></div></div>';
     var clBar = function (s1, l1, e1) { var w = e1 ? 100 / Math.max(e1, 1) : 0; return '<span class="coh-cl"><span class="bar"><i class="a" style="width:' + Math.min(100, s1 * w * 1.6) + '%"></i><i class="b" style="width:' + Math.min(100, l1 * w * 1.6) + '%"></i></span>' + F.int(s1) + ' / ' + F.int(l1) + '</span>'; };
-    html += '<div class="card coh-c"><div class="card-head"><div><h2 class="card-title">แยกสินค้า: คนทัก → เคส → ปิดได้</h2><div class="card-sub">ทุกประเภทสินค้า · เรียงจากอัตราปิดต่ำสุด · ปิดได้นับตามวันที่ประเมิน · Conversion มีเฉพาะ 5 หมวดที่มีแคมเปญ · กดแถวเพื่อดูรายวันของสินค้านั้น</div></div></div>' +
+    html += '<div class="card coh-c"><div class="card-head"><div><h2 class="card-title">แยกสินค้า: คนทัก → เคส → ปิดได้</h2><div class="card-sub">ทุกประเภทสินค้า · เรียงจากอัตราปิดมากไปน้อย · ปิดได้นับตามวันที่ประเมิน · Conversion มีเฉพาะสินค้าที่มีแคมเปญ (ตั้งได้ในหน้าตั้งค่า) · กดแถวเพื่อดูรายวันของสินค้านั้น</div></div></div>' +
       (PL.length ? '<div class="table-wrap"><table class="t coh-t"><thead><tr><th>สินค้า</th><th class="r">Conversion</th><th class="r">เคสประเมิน</th><th class="r">เคส ÷ Conv.</th><th class="r">ปิดได้</th><th class="r">ปิดวันเดียวกัน / ตามมา</th><th class="r">อัตราปิด</th></tr></thead><tbody>' +
         PL.map(function (o) { var r = o.e ? (o.s + o.l) / o.e : null; return '<tr class="coh-pr' + (cf.prod === o.k ? ' sel' : '') + '" data-cprod="' + esc(o.k) + '"><td><b>' + esc(o.n) + '</b></td><td class="r">' + (o.main ? F.int(Math.round(o.cv)) : '<span class="muted">–</span>') + '</td><td class="r"><b>' + F.int(o.e) + '</b></td><td class="r">' + (o.main && o.cv ? pc(o.e, o.cv) : '<span class="muted">–</span>') + '</td><td class="r"><b>' + F.int(o.s + o.l) + '</b></td><td class="r">' + clBar(o.s, o.l, o.e) + '</td><td class="r"><span class="coh-rt ' + rc(r) + '">' + (r == null ? '–' : Math.round(r * 100) + '%') + '</span></td></tr>'; }).join('') +
         '</tbody><tfoot><tr><td>รวม ' + PL.length + ' ประเภท</td><td class="r">' + F.int(Math.round(T.cv)) + '</td><td class="r">' + F.int(T.e) + '</td><td class="r">' + pc(T.em, T.cv) + '</td><td class="r">' + F.int(T.s + T.l) + '</td><td class="r">' + F.int(T.s) + ' / ' + F.int(T.l) + '</td><td class="r">' + pc(T.s + T.l, T.e) + '</td></tr></tfoot></table></div>' : '<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>') + '</div>';
-    var selN = cf.prod ? nameOf(cf.prod) : 'ทุกสินค้า', showCv = !cf.prod || !!MAIN[cf.prod];
+    var selN = cf.prod ? nameOf(cf.prod) : 'ทุกสินค้า', showCv = !cf.prod || !!hasC[cf.prod];
     // chart
     var W = 1300, H = 300, L = 44, B = 40, Tp = 24, n = days.length || 1, gw = (W - L - 10) / n, mx = Math.max(4, Math.max.apply(null, days.map(function (z) { return Math.max(showCv ? z.cv : 0, z.e); }).concat([1]))), st = mx > 200 ? 100 : mx > 80 ? 50 : mx > 30 ? 10 : 5;
     mx = Math.ceil(mx * 1.12 / st) * st; var y = function (v) { return Tp + (H - Tp - B) * (1 - v / mx); }, sv = '<svg viewBox="0 0 ' + W + ' ' + H + '">', nb = showCv ? 3 : 2, bw = Math.min(40, gw * 0.75 / nb), lab = n <= 16;
@@ -7802,16 +7818,19 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     (S.data.fbads || []).forEach(function (r) { fset[r.campaign] = true; });
     (S.data.spend || []).forEach(function (r) { if (r.source === 'fb' && r.campaign) fset[r.campaign] = true; });
     (S.data.gads || []).forEach(function (r) { gset[r.campaign] = true; });
-    var opts = [['auto', 'อัตโนมัติ (เดาจากชื่อ)']].concat(C.KPI_CATS.map(function (c) { return [c.k, c.n]; })).concat([['mixed', 'หลายหมวด (กระจายตามสัดส่วน)'], ['none', 'ไม่นับ']]);
-    var name = { mixed: 'กระจาย', none: 'ไม่นับ' }; C.KPI_CATS.forEach(function (c) { name[c.k] = c.n; });
+    var oth = {}; ['Apple Watch', 'Smart Watch', 'Smart Phone', 'Game Console', 'AirPods', 'Tablet', 'Digital Camera', 'Computer Monitor'].forEach(function (t) { oth[t] = 1; });
+    (S.data.estimates || []).forEach(function (e) { if (['iphone', 'ipad', 'macbook', 'notebook', 'computer'].indexOf(e.k) < 0) { var t = String(e.cat || e.category || '').trim(); if (t) oth[t] = 1; } });
+    var othL = Object.keys(oth).sort();
+    var opts = [['auto', 'อัตโนมัติ (เดาจากชื่อ)']].concat(C.KPI_CATS.map(function (c) { return [c.k, c.n]; })).concat(othL.map(function (t) { return ['o:' + t, t]; })).concat([['mixed', 'หลายหมวด (กระจายตามสัดส่วน)'], ['none', 'ไม่นับ (เช่น แคมเปญขาย)']]);
+    var name = { mixed: 'กระจาย', none: 'ไม่นับ' }; C.KPI_CATS.forEach(function (c) { name[c.k] = c.n; }); othL.forEach(function (t) { name['o:' + t] = t; });
     function rowsOf(pf, set) {
       return Object.keys(set).sort().map(function (c) {
-        var cur = map[pf + '|' + c] || 'auto', auto = C.adCat({}, pf, c, '');
+        var cur = map[pf + '|' + c] || 'auto', auto = C.adCat({}, pf, c, ''); if (name[auto] == null && String(auto).indexOf('o:') === 0) name[auto] = auto.slice(2);
         return '<tr><td>' + esc(c) + '</td><td class="muted small">' + (cur === 'auto' ? 'ตอนนี้: ' + name[auto] + (pf === 'f' && auto === 'mixed' ? ' (ดูจากชื่อ Ad set/โฆษณาก่อน)' : '') : '') + '</td><td><select class="field-inline cm" data-cm="' + esc(pf + '|' + c) + '">' + opts.map(function (o) { return opt(o[0], o[1], cur); }).join('') + '</select></td></tr>';
       }).join('');
     }
     var f = rowsOf('f', fset), g = rowsOf('g', gset);
-    return '<div class="card mt"><h2 class="card-title">จับคู่แคมเปญ → หมวด (หน้า ต้นทุนต่อหมวด)</h2><div class="card-sub">ระบบเดาจากชื่อให้เอง แก้เฉพาะตัวที่ผิด · Google ที่ไม่รู้หมวด = ไม่นับ · Facebook ที่ไม่รู้หมวด = กระจายตามสัดส่วน</div>' +
+    return '<div class="card mt"><h2 class="card-title">จับคู่แคมเปญ → ประเภทสินค้า</h2><div class="card-sub">ระบบเดาจากชื่อให้เอง แก้เฉพาะตัวที่ผิด · ใช้กับ Conversion หน้า คนทัก → เคส → ปิด · แคมเปญขาย = ไม่นับ · Google ที่ไม่รู้หมวด = ไม่นับ · Facebook ที่ไม่รู้หมวด = กระจายตามสัดส่วน</div>' +
       '<div class="table-wrap" style="margin-top:10px"><table class="t"><tbody>' + (f ? '<tr class="grp"><td colspan="3">Facebook</td></tr>' + f : '') + (g ? '<tr class="grp"><td colspan="3">Google Ads</td></tr>' + g : '') +
       (!f && !g ? '<tr><td class="empty">ยังไม่มีข้อมูลแคมเปญ — กด ดึงข้อมูลตอนนี้</td></tr>' : '') + '</tbody></table></div></div>';
   }
@@ -7968,7 +7987,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     gads.forEach(function (g) { if (g.date === td) tRows[g.campaign] = g; else if (g.date === yd) yRows[g.campaign] = g; });
     var camps = {}; Object.keys(tRows).concat(Object.keys(yRows)).forEach(function (c) { camps[c] = 1; });
     var y = { ads: 0, conv: 0, cl: 0 };
-    Object.keys(camps).forEach(function (c) { var t = tRows[c], p = yRows[c], x = o[kk(C.adCat(cpMap, 'g', c, ''))], b = t && t.budget != null ? t.budget : p && p.budget != null ? p.budget : 0;
+    Object.keys(camps).forEach(function (c) { if (C.adCat(cpMap, 'g', c, '') === 'none') return; var t = tRows[c], p = yRows[c], x = o[kk(C.adCat(cpMap, 'g', c, ''))], b = t && t.budget != null ? t.budget : p && p.budget != null ? p.budget : 0;
       x.bud += b || 0; if (t) { x.ads += t.cost; x.conv += t.conversions; if (t.cost > 0 || b) x.nc++; } else if (b) x.nc++; if (p) { y.ads += p.cost; y.conv += p.conversions; } });
     var ests = (S.data.estimates || []).filter(function (e) { return e.date === td && !(e.hour > hh); }), yEst = 0, hT = [], hY = [];
     for (var i = 0; i < 24; i++) { hT.push(0); hY.push(0); }
@@ -8135,7 +8154,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     var CPG = [['iphone', 'iPhone'], ['ipad', 'iPad'], ['macbook', 'MacBook'], ['notebook', 'Notebook'], ['computer', 'Computer']], cpMap = C.catMap(S.data);
     var cpAgg = function (a, b) { var o = {}; CPG.concat([['other', 'อื่น ๆ']]).forEach(function (c) { o[c[0]] = { k: c[0], n: c[1], ads: 0, conv: 0, est: 0, cl: 0, diff: 0, b: 0 }; });
       var kk = function (k) { return o[k] ? k : 'other'; };
-      (S.data.gads || []).forEach(function (g) { if (g.date < a || g.date > b) return; var t = o[kk(C.adCat(cpMap, 'g', g.campaign, ''))]; t.ads += +g.cost || 0; t.conv += +g.conversions || 0; });
+      (S.data.gads || []).forEach(function (g) { if (g.date < a || g.date > b) return; var gk = C.adCat(cpMap, 'g', g.campaign, ''); if (gk === 'none') return; var t = o[kk(gk)]; t.ads += +g.cost || 0; t.conv += +g.conversions || 0; });
       (S.data.estimates || []).forEach(function (e) { if (e.date && e.date >= a && e.date <= b) o[kk(C.prodCat(e.category, e.detail).k)].est++; });
       sumDeals().forEach(function (d) { if (d.date < a || d.date > b) return; var t = o[kk(C.prodCat(d.cat, d.detail).k)]; t.cl++; t.diff += d.diff; t.b += d.bought; });
       Object.keys(o).forEach(function (k) { o[k].net = o[k].diff - o[k].ads; }); return o; };
