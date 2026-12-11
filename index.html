@@ -3070,6 +3070,17 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .by-t th.nw{color:#c2410c;font-weight:600}.by-ad{color:#c2410c}
 .by-adn{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:12px}.by-adn>div{background:#f3f3f6;border-radius:12px;padding:9px 14px;font-size:14px;color:var(--text-2)}.by-adn b{color:var(--text);font-weight:600}
 @media(max-width:1500px){.by-kp{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.by-kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v153 · คนทัก → เคส → ปิดได้ */
+.coh-f{flex-wrap:wrap}.coh-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.coh-kpi>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;display:grid;gap:3px;min-width:0}
+.coh-kpi span{font-size:15px;color:var(--text-2)}.coh-kpi b{font-size:32px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}.coh-kpi b small{font-size:15px;color:var(--text-3);font-weight:400;margin-left:4px}.coh-kpi em{font-style:normal;font-size:13.5px;color:var(--text-3)}
+.coh-kpi .on{background:linear-gradient(135deg,#eb6e28,#d03f22);border-color:transparent;color:#fff}.coh-kpi .on span,.coh-kpi .on em{color:#fff;opacity:.92}
+.coh-t td,.coh-t th{white-space:nowrap}.coh-t tfoot td{font-weight:600;background:#f3f3f6}.coh-pr{cursor:pointer}.coh-pr:hover td{background:#fafafb}.coh-pr.sel td{background:#fff4ee}.coh-pr.sel td:first-child{box-shadow:inset 3px 0 0 #e05a26}
+.coh-cl{display:inline-flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}.coh-cl .bar{display:flex;width:110px;height:10px;border-radius:5px;background:#f3f3f6;overflow:hidden}.coh-cl .bar i{display:block;height:100%}.coh-cl .bar .a{background:#e05a26}.coh-cl .bar .b{background:#9a3412}
+.coh-rt{font-weight:600;font-size:16px}.coh-rt.lo{color:#dc2626}.coh-rt.hi{color:#00a844}
+.coh-wip{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#e4e4ea;color:#3b3b48}
+.coh-sel{color:#c2410c;font-size:16px}.coh-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:14.5px;color:var(--text-2);margin-bottom:6px}.coh-lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.coh-cw{overflow-x:auto}.coh-cw svg{display:block;width:100%;height:auto;min-width:640px;font-family:inherit}
+@media(max-width:900px){.coh-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
   <script>
     // ตั้งธีมก่อนหน้าโหลด กันจอกระพริบ
@@ -4730,6 +4741,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     { id: 'kpi', label: 'ต้นทุนต่อหมวด', short: 'ต้นทุน', icon: I.coin, group: 'biz' },
     { id: 'buy', label: 'สินค้าที่รับซื้อ', short: 'รับซื้อ', icon: I.money, group: 'biz' },
     { id: 'est', label: 'เคสประเมิน', short: 'ประเมิน', icon: I.est, group: 'biz' },
+    { id: 'coh', label: 'คนทัก → เคส → ปิดได้', nav: 'คนทัก → เคส → ปิด', short: 'เคส→ปิด', icon: I.track, group: 'biz' },
     { id: 'time', label: 'วิเคราะห์ช่วงเวลา', short: 'ช่วงเวลา', icon: I.clock, group: 'biz' },
     { id: 'live', label: 'Ads วันนี้', short: 'วันนี้', icon: I.live, group: 'rep' },
     { id: 'sum', label: 'สรุปผล', short: 'สรุป', icon: I.sum, group: 'rep' },
@@ -5047,7 +5059,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       '</aside>' +
       '<main class="main">' +
       '<div class="topbar">' +
-      '<h1 class="page-title"><small>' + ({ biz: 'ภาพรวมธุรกิจ', rep: 'รายงาน', fb: 'Facebook Ads', gg: 'Google Ads', sys: 'ระบบ' })[NAV.filter(function (n) { return n.id === S.page; })[0].group] + '</small>' + title + '</h1>' +
+      (S.page === 'coh' ? '' : '<h1 class="page-title"><small>' + ({ biz: 'ภาพรวมธุรกิจ', rep: 'รายงาน', fb: 'Facebook Ads', gg: 'Google Ads', sys: 'ระบบ' })[NAV.filter(function (n) { return n.id === S.page; })[0].group] + '</small>' + title + '</h1>') +
       '<label class="search">' + I.search + '<input id="globalSearch" placeholder="ค้นหาชื่อลูกค้า…" value="' + esc(S.page === 'chats' ? S.chatFilter.q : '') + '"></label>' +
       '<span class="spacer"></span><span class="live-st" id="liveSt"></span>' +
       (API.isDemo ? '<span class="demo-badge">โหมดตัวอย่าง · ข้อมูลจำลอง</span>' : '') +
@@ -5073,7 +5085,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     liveBadge();
     var ab = $('.bottom-nav .active'); if (ab) ab.parentNode.scrollLeft = ab.offsetLeft - ab.parentNode.clientWidth / 2 + ab.clientWidth / 2;
   }
-  function renderPage() { ({ dashboard: pageDashboard, chats: pageChats, campaigns: pageCampaigns, kpi: pageKpi, buy: pageBuy, est: pageEst, time: pageTime, live: pageLive, sum: pageSum, track: pageTrack, pgrp: pageGroups, fcamp: pageFcamp, ftl: pageTimeline, frep: pageFrep, gov: pageGov, gcamp: pageGcamp, grep: pageGrep, settings: pageSettings })[S.page](); }
+  function renderPage() { ({ dashboard: pageDashboard, chats: pageChats, campaigns: pageCampaigns, kpi: pageKpi, buy: pageBuy, est: pageEst, coh: pageCoh, time: pageTime, live: pageLive, sum: pageSum, track: pageTrack, pgrp: pageGroups, fcamp: pageFcamp, ftl: pageTimeline, frep: pageFrep, gov: pageGov, gcamp: pageGcamp, grep: pageGrep, settings: pageSettings })[S.page](); }
 
   // ---- ยอดรับซื้อ + เคสประเมิน แบบเรียลไทม์: ถามหลังบ้านทุก 1 นาที (เฉพาะตอนเปิดแท็บอยู่) ----
   var LIVE = { ver: null, busy: false, off: false, at: '', err: '', last: 0, pending: false, timer: null };
@@ -6774,6 +6786,71 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
   function buyList() {
     return sumDeals().map(function (d) { var pc = C.prodCat(d.cat, d.detail), k = pc.k || 'other', pp = d.p || {}, sub = k === 'other' ? (String(pc.sub || d.cat || '').trim() || 'ไม่ระบุหมวด') : '';
       return { date: d.date, k: k, sub: sub, cn: k === 'other' ? sub : ((BUY_CATS.filter(function (c) { return c.k === k; })[0] || {}).n || 'อื่นๆ'), model: String(d.detail || d.cat || '–').trim(), ch: pp.fb ? 'fb' : pp.line ? 'ln' : '', b: d.bought, s: d.sell, late: d.late }; });
+  }
+  /* v153 · คนทัก → เคส → ปิดได้ รายวัน · ปิดได้นับกลับไปที่วันที่ประเมิน · แยกทุกประเภทสินค้า */
+  function pageCoh() {
+    var cf = S.cf || (S.cf = { p: '7d', from: '', to: '', m: today().slice(0, 7), prod: '' }), td = today();
+    var mEnd = function (m) { return C.addDays(C.iso(new Date(Number(m.slice(0, 4)), Number(m.slice(5, 7)), 1)), -1); };
+    if (cf.p === 'h1') { cf.from = cf.m + '-01'; cf.to = cf.m + '-15'; }
+    else if (cf.p === 'h2') { cf.from = cf.m + '-16'; cf.to = mEnd(cf.m); }
+    else if (cf.p === 'mm') { cf.from = cf.m + '-01'; cf.to = mEnd(cf.m); }
+    else if (cf.p !== 'custom') { var pr = C.presetRange(cf.p, S.data, td); cf.from = pr.from; cf.to = pr.to; }
+    if (!cf.from || !cf.to) { cf.to = td; cf.from = C.addDays(td, -6); }
+    if (cf.from > cf.to) { var sw = cf.from; cf.from = cf.to; cf.to = sw; }
+    var a = cf.from, b = cf.to < td ? cf.to : td, MAIN = { iphone: 'iPhone', ipad: 'iPad', macbook: 'MacBook', notebook: 'Notebook', computer: 'Computer' };
+    var keyOf = function (e) { return MAIN[e.k] ? e.k : 'o:' + (String(e.cat || e.category || '').trim() || 'ไม่ระบุ'); }, nameOf = function (k) { return MAIN[k] || k.slice(2); };
+    var days = [], dm = {}, d = a, guard = 0;
+    while (d <= b && guard++ < 400) { dm[d] = { d: d, cv: 0, e: 0, em: 0, s: 0, l: 0 }; days.push(dm[d]); d = C.addDays(d, 1); }
+    var pm = {}, P = function (k) { return pm[k] || (pm[k] = { k: k, n: nameOf(k), cv: 0, e: 0, s: 0, l: 0, main: !!MAIN[k] }); };
+    var cmap = C.catMap(S.data);
+    (S.data.gads || []).forEach(function (g) { if (!dm[g.date]) return; var k = C.adCat(cmap, 'g', g.campaign, ''); if (!MAIN[k]) return; P(k).cv += +g.conversions || 0; if (!cf.prod || cf.prod === k) dm[g.date].cv += +g.conversions || 0; });
+    (S.data.estimates || []).forEach(function (e) { if (!dm[e.date]) return; var k = keyOf(e), o = P(k), late = e.closed && e.closeDate && e.closeDate > e.date; o.e++; if (e.closed) { if (late) o.l++; else o.s++; }
+      if (cf.prod && cf.prod !== k) return; var z = dm[e.date]; z.e++; if (MAIN[k]) z.em++; if (e.closed) { if (late) z.l++; else z.s++; } });
+    var PL = Object.keys(pm).map(function (k) { return pm[k]; }).filter(function (o) { return o.e || o.cv; });
+    var T = PL.reduce(function (t, o) { t.cv += o.cv; t.e += o.e; t.s += o.s; t.l += o.l; if (o.main) t.em += o.e; return t; }, { cv: 0, e: 0, em: 0, s: 0, l: 0 }), avg = T.e ? (T.s + T.l) / T.e : 0;
+    PL.sort(function (x, y) { var rx = x.e ? (x.s + x.l) / x.e : 9, ry = y.e ? (y.s + y.l) / y.e : 9; return rx - ry || y.e - x.e; });
+    if (cf.prod && !pm[cf.prod]) cf.prod = '';
+    var Ts = days.reduce(function (t, z) { t.cv += z.cv; t.e += z.e; t.em += z.em; t.s += z.s; t.l += z.l; return t; }, { cv: 0, e: 0, em: 0, s: 0, l: 0 });
+    var pc = function (x, y) { return y ? Math.round(x / y * 100) + '%' : '–'; }, rc = function (r) { return r == null ? '' : r < avg * 0.8 ? 'lo' : r > avg * 1.2 ? 'hi' : ''; };
+    var mOpts = ''; for (var i = 0; i < 12; i++) { var mm = C.iso(new Date(Number(td.slice(0, 4)), Number(td.slice(5, 7)) - 1 - i, 1)).slice(0, 7); mOpts += '<option value="' + mm + '"' + (mm === cf.m ? ' selected' : '') + '>' + thBE(mm + '-01').replace(/^1 /, '') + '</option>'; }
+    var html = '<div class="filters coh-f"><div class="chip-group">' + [['today', 'วันนี้'], ['yday', 'เมื่อวาน'], ['7d', '7 วัน'], ['30d', '30 วัน']].map(function (q) { return '<button data-cp="' + q[0] + '" class="' + (cf.p === q[0] ? 'on' : '') + '">' + q[1] + '</button>'; }).join('') + '</div>' +
+      '<select class="field-inline" id="cohM">' + mOpts + '</select><div class="chip-group">' + [['mm', 'ทั้งเดือน'], ['h1', '1–15'], ['h2', '16–' + Number(mEnd(cf.m).slice(8))]].map(function (q) { return '<button data-cp="' + q[0] + '" class="' + (cf.p === q[0] ? 'on' : '') + '">' + q[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="chip-group"><button data-cp="custom" class="' + (cf.p === 'custom' ? 'on' : '') + '">กำหนดเอง</button></div>' +
+      (cf.p === 'custom' ? '<input type="date" class="field-inline" id="cohF" value="' + cf.from + '"><span class="muted">–</span><input type="date" class="field-inline" id="cohT" value="' + cf.to + '">' : '<span class="muted">' + F.thRange(cf.from, cf.to) + '</span>') + '</div>';
+    html += '<div class="coh-kpi"><div class="on"><span>Conversion (คนทัก)</span><b>' + F.int(Math.round(T.cv)) + '</b><em>Google Ads · 5 หมวดที่มีแคมเปญ</em></div>' +
+      '<div><span>เคสประเมิน</span><b>' + F.int(T.e) + '</b><em>' + (T.cv ? '5 หมวดหลัก ' + pc(T.em, T.cv) + ' ของคนทัก' : '–') + '</em></div>' +
+      '<div><span>ปิดได้ (นับตามวันประเมิน)</span><b>' + F.int(T.s + T.l) + '<small>เครื่อง</small></b><em>วันเดียวกัน ' + F.int(T.s) + ' · ตามมาวันหลัง ' + F.int(T.l) + '</em></div>' +
+      '<div><span>อัตราปิด</span><b>' + pc(T.s + T.l, T.e) + '</b><em>ปิดได้ ÷ เคสประเมิน</em></div></div>';
+    var clBar = function (s1, l1, e1) { var w = e1 ? 100 / Math.max(e1, 1) : 0; return '<span class="coh-cl"><span class="bar"><i class="a" style="width:' + Math.min(100, s1 * w * 1.6) + '%"></i><i class="b" style="width:' + Math.min(100, l1 * w * 1.6) + '%"></i></span>' + F.int(s1) + ' / ' + F.int(l1) + '</span>'; };
+    html += '<div class="card coh-c"><div class="card-head"><div><h2 class="card-title">แยกสินค้า: คนทัก → เคส → ปิดได้</h2><div class="card-sub">ทุกประเภทสินค้า · เรียงจากอัตราปิดต่ำสุด · ปิดได้นับตามวันที่ประเมิน · Conversion มีเฉพาะ 5 หมวดที่มีแคมเปญ · กดแถวเพื่อดูรายวันของสินค้านั้น</div></div></div>' +
+      (PL.length ? '<div class="table-wrap"><table class="t coh-t"><thead><tr><th>สินค้า</th><th class="r">Conversion</th><th class="r">เคสประเมิน</th><th class="r">เคส ÷ Conv.</th><th class="r">ปิดได้</th><th class="r">ปิดวันเดียวกัน / ตามมา</th><th class="r">อัตราปิด</th></tr></thead><tbody>' +
+        PL.map(function (o) { var r = o.e ? (o.s + o.l) / o.e : null; return '<tr class="coh-pr' + (cf.prod === o.k ? ' sel' : '') + '" data-cprod="' + esc(o.k) + '"><td><b>' + esc(o.n) + '</b></td><td class="r">' + (o.main ? F.int(Math.round(o.cv)) : '<span class="muted">–</span>') + '</td><td class="r"><b>' + F.int(o.e) + '</b></td><td class="r">' + (o.main && o.cv ? pc(o.e, o.cv) : '<span class="muted">–</span>') + '</td><td class="r"><b>' + F.int(o.s + o.l) + '</b></td><td class="r">' + clBar(o.s, o.l, o.e) + '</td><td class="r"><span class="coh-rt ' + rc(r) + '">' + (r == null ? '–' : Math.round(r * 100) + '%') + '</span></td></tr>'; }).join('') +
+        '</tbody><tfoot><tr><td>รวม ' + PL.length + ' ประเภท</td><td class="r">' + F.int(Math.round(T.cv)) + '</td><td class="r">' + F.int(T.e) + '</td><td class="r">' + pc(T.em, T.cv) + '</td><td class="r">' + F.int(T.s + T.l) + '</td><td class="r">' + F.int(T.s) + ' / ' + F.int(T.l) + '</td><td class="r">' + pc(T.s + T.l, T.e) + '</td></tr></tfoot></table></div>' : '<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>') + '</div>';
+    var selN = cf.prod ? nameOf(cf.prod) : 'ทุกสินค้า', showCv = !cf.prod || !!MAIN[cf.prod];
+    // chart
+    var W = 1300, H = 300, L = 44, B = 40, Tp = 24, n = days.length || 1, gw = (W - L - 10) / n, mx = Math.max(4, Math.max.apply(null, days.map(function (z) { return Math.max(showCv ? z.cv : 0, z.e); }).concat([1]))), st = mx > 200 ? 100 : mx > 80 ? 50 : mx > 30 ? 10 : 5;
+    mx = Math.ceil(mx * 1.12 / st) * st; var y = function (v) { return Tp + (H - Tp - B) * (1 - v / mx); }, sv = '<svg viewBox="0 0 ' + W + ' ' + H + '">', nb = showCv ? 3 : 2, bw = Math.min(40, gw * 0.75 / nb), lab = n <= 16;
+    for (var v = 0; v <= mx; v += st) sv += '<line x1="' + L + '" x2="' + (W - 10) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#ececf1"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="12" fill="#8a8a99">' + v + '</text>';
+    days.forEach(function (z, i) { var x = L + gw * i + gw / 2, x0 = x - nb * (bw + 3) / 2, k = 0, cl = z.s + z.l;
+      if (showCv) { sv += '<rect x="' + x0 + '" y="' + y(z.cv) + '" width="' + bw + '" height="' + (y(0) - y(z.cv)) + '" rx="4" fill="#c5c8d4"/>' + (lab ? '<text x="' + (x0 + bw / 2) + '" y="' + (y(z.cv) - 5) + '" text-anchor="middle" font-size="12" fill="#5b5b6b">' + Math.round(z.cv) + '</text>' : ''); k = 1; }
+      var xe = x0 + k * (bw + 3), xc = xe + bw + 3;
+      sv += '<rect x="' + xe + '" y="' + y(z.e) + '" width="' + bw + '" height="' + (y(0) - y(z.e)) + '" rx="4" fill="#3b3b48"/>' + (lab ? '<text x="' + (xe + bw / 2) + '" y="' + (y(z.e) - 5) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c24">' + z.e + '</text>' : '');
+      sv += '<rect x="' + xc + '" y="' + y(z.s) + '" width="' + bw + '" height="' + (y(0) - y(z.s)) + '" fill="#e05a26"/><rect x="' + xc + '" y="' + y(cl) + '" width="' + bw + '" height="' + (y(z.s) - y(cl)) + '" fill="#9a3412"/>' + (lab || cl ? '<text x="' + (xc + bw / 2) + '" y="' + (y(cl) - 5) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">' + cl + '</text>' : '');
+      if (n <= 16 || i % Math.ceil(n / 16) === 0 || i === n - 1) sv += '<text x="' + x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12.5" fill="#5b5b6b">' + (n <= 10 ? DOW_S[dowOf(z.d)] + '. ' : '') + F.thDate(z.d) + '</text>'; });
+    sv += '</svg>';
+    html += '<div class="card coh-c mt"><div class="card-head"><div><h2 class="card-title">รายวัน: คนทัก → เคสประเมิน → ปิดได้ <span class="coh-sel">· ' + esc(selN) + '</span></h2><div class="card-sub">' + (showCv ? 'แท่งเทา = Conversion · ' : '') + 'แท่งดำ = เคสประเมินวันนั้น · แท่งส้ม = ปิดได้ของเคสวันนั้น (ส่วนเข้ม = ปิดตามมาวันหลัง)</div></div>' + (cf.prod ? '<button class="btn" data-cprod="">ดูทุกสินค้า</button>' : '') + '</div>' +
+      '<div class="coh-lg">' + (showCv ? '<span><i style="background:#c5c8d4"></i>Conversion</span>' : '') + '<span><i style="background:#3b3b48"></i>เคสประเมิน</span><span><i style="background:#e05a26"></i>ปิดได้ (วันเดียวกัน)</span><span><i style="background:#9a3412"></i>ปิดตามมาวันหลัง</span></div><div class="coh-cw">' + sv + '</div></div>';
+    var yd2 = C.addDays(td, -1);
+    html += '<div class="card coh-c mt"><div class="card-head"><div><h2 class="card-title">ตารางรายวัน <span class="coh-sel">· ' + esc(selN) + '</span></h2><div class="card-sub">ปิดได้ = เคสที่ประเมินวันนั้นแล้วปิดได้ (ไม่ว่าจะปิดวันไหน) · "ยังตามได้" = เคสยังอาจปิดตามมาเพิ่ม</div></div></div>' +
+      '<div class="table-wrap"><table class="t coh-t"><thead><tr><th>วันที่</th>' + (showCv ? '<th class="r">Conversion</th>' : '') + '<th class="r">เคสประเมิน</th>' + (showCv ? '<th class="r">เคส ÷ Conv.</th>' : '') + '<th class="r">ปิดได้</th><th class="r">ปิดวันเดียวกัน / ตามมา</th><th class="r">อัตราปิด</th></tr></thead><tbody>' +
+      days.slice().reverse().map(function (z) { var cl = z.s + z.l, r = z.e ? cl / z.e : null; return '<tr><td><b>' + DOW_S[dowOf(z.d)] + '. ' + F.thDate(z.d) + '</b>' + (z.d >= yd2 ? ' <span class="coh-wip">ยังตามได้</span>' : '') + '</td>' + (showCv ? '<td class="r">' + F.int(Math.round(z.cv)) + '</td>' : '') + '<td class="r"><b>' + F.int(z.e) + '</b></td>' + (showCv ? '<td class="r">' + pc(z.em, z.cv) + '</td>' : '') + '<td class="r"><b>' + F.int(cl) + '</b></td><td class="r">' + clBar(z.s, z.l, z.e) + '</td><td class="r"><span class="coh-rt ' + rc(r) + '">' + (r == null ? '–' : Math.round(r * 100) + '%') + '</span></td></tr>'; }).join('') +
+      '</tbody><tfoot><tr><td>รวม ' + days.length + ' วัน</td>' + (showCv ? '<td class="r">' + F.int(Math.round(Ts.cv)) + '</td>' : '') + '<td class="r">' + F.int(Ts.e) + '</td>' + (showCv ? '<td class="r">' + pc(Ts.em, Ts.cv) + '</td>' : '') + '<td class="r">' + F.int(Ts.s + Ts.l) + '</td><td class="r">' + F.int(Ts.s) + ' / ' + F.int(Ts.l) + '</td><td class="r">' + pc(Ts.s + Ts.l, Ts.e) + '</td></tr></tfoot></table></div></div>';
+    $('#page').innerHTML = html; S.drawCharts = null;
+    var keep = function (fn) { var yy = window.scrollY; fn(); pageCoh(); window.scrollTo(0, yy); };
+    $$('[data-cp]').forEach(function (bt) { bt.onclick = function () { keep(function () { cf.p = bt.dataset.cp; if (cf.p === 'custom' && !cf.from) { cf.to = td; cf.from = C.addDays(td, -6); } }); }; });
+    $('#cohM').onchange = function () { var v = this.value; keep(function () { cf.m = v; if (['mm', 'h1', 'h2'].indexOf(cf.p) < 0) cf.p = 'mm'; }); };
+    if ($('#cohF')) { $('#cohF').onchange = function () { var v = this.value; if (v) keep(function () { cf.from = v; }); }; $('#cohT').onchange = function () { var v = this.value; if (v) keep(function () { cf.to = v; }); }; }
+    $$('[data-cprod]').forEach(function (r) { r.onclick = function () { keep(function () { cf.prod = cf.prod === r.dataset.cprod ? '' : r.dataset.cprod; }); }; });
   }
   function pageBuy() {
     var bf = S.bf || (S.bf = { preset: 'month', from: '', to: '', cat: 'all', ch: 'all', q: '', sort: 'date', dir: -1, lim: 50 });
