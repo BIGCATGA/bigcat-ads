@@ -3074,6 +3074,8 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
 .coh-f{flex-wrap:wrap}.coh-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.coh-kpi>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;display:grid;gap:3px;min-width:0}
 .coh-kpi span{font-size:15px;color:var(--text-2)}.coh-kpi b{font-size:32px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}.coh-kpi b small{font-size:15px;color:var(--text-3);font-weight:400;margin-left:4px}.coh-kpi em{font-style:normal;font-size:13.5px;color:var(--text-3)}
 .coh-kpi .on{background:linear-gradient(135deg,#eb6e28,#d03f22);border-color:transparent;color:#fff}.coh-kpi .on span,.coh-kpi .on em{color:#fff;opacity:.92}
+.coh-pt{border-collapse:collapse;width:100%;font-size:15.5px;font-variant-numeric:tabular-nums}.coh-pt th{font-size:13.5px;font-weight:500;color:var(--text-3);text-align:right;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.coh-pt td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.coh-pt th:first-child,.coh-pt td:first-child{text-align:left;font-weight:500}.coh-pt b{font-weight:600}.coh-pt small{font-size:13px;color:var(--text-3);font-weight:400}.coh-pt .mu{color:var(--text-3)}.coh-pt tfoot td{font-weight:600;background:#e9e9ee}.coh-rc{display:inline-flex;align-items:center;gap:10px}.coh-bar{display:inline-flex;width:90px;height:9px;border-radius:5px;background:#e9e9ee;overflow:hidden}.coh-bar i{display:block;height:100%}.coh-bar .a{background:#e05a26}.coh-bar .b{background:#9a3412}.coh-pt tfoot .coh-bar{background:#d4d4dc}.coh-pt .coh-rt{display:inline-block;min-width:44px;font-size:15.5px}
+.coh-lay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}.coh-pt td.coh-seo b{color:#166534}.coh-pt th.coh-seo{color:#166534}.coh-st{max-width:980px}.coh-st tr.coh-so td{color:var(--text-2)}.coh-dn{border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.coh-dn h3{margin:0;font-size:16px;font-weight:600}.coh-dn .cs{font-size:13px;color:var(--text-3);margin:2px 0 12px}.coh-dnb{display:flex;gap:14px;align-items:center}.coh-dnb svg{flex:none}.coh-dl{display:grid;gap:5px;min-width:0;flex:1}.coh-dl div{display:grid;grid-template-columns:12px minmax(0,1fr) auto 38px;gap:7px;align-items:center;font-size:14px}.coh-dl i{width:12px;height:12px;border-radius:3px}.coh-dl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.coh-dl b{font-weight:600}.coh-dl small{text-align:right;color:var(--text-3);font-size:12.5px}@media(max-width:1180px){.coh-lay{grid-template-columns:minmax(0,1fr)}}
 .coh-t td,.coh-t th{white-space:nowrap}.coh-t tfoot td{font-weight:600;background:#f3f3f6}.coh-pr{cursor:pointer}.coh-pr:hover td{background:#fafafb}.coh-pr.sel td{background:#fff4ee}.coh-pr.sel td:first-child{box-shadow:inset 3px 0 0 #e05a26}
 .coh-cl{display:inline-flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}.coh-cl .bar{display:flex;width:110px;height:10px;border-radius:5px;background:#f3f3f6;overflow:hidden}.coh-cl .bar i{display:block;height:100%}.coh-cl .bar .a{background:#e05a26}.coh-cl .bar .b{background:#9a3412}
 .coh-rt{font-weight:600;font-size:16px}.coh-rt.lo{color:#dc2626}.coh-rt.hi{color:#00a844}
@@ -3277,6 +3279,12 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
           P.forEach(function (p) { var n = Math.floor(p[1] * (0.5 + r()) * (wk ? 0.8 : 1)); for (var k = 0; k < n; k++) { var h = Math.floor(8 + r() * 15) % 24, fb = r() < 0.35; var NB = ['ASUS TUF GAMING F15 FX506HE-HN011W', 'LENOVO IDEAPAD SLIM 3 15IRH8 83EM009STA', 'ACER NITRO V15 ANV15-41-R488', 'ASUS VIVOBOOK 15 X1502VA-NJ545WA', 'HP 15S-FQ2725TU'], isNb = /^Notebook/.test(p[0]) && r() < 0.6, dt = isNb ? NB[Math.floor(r() * NB.length)] : ''; var cl = false, lt = cl && r() < 0.25, cd = new Date(d); cd.setDate(cd.getDate() + (lt ? 1 + Math.floor(r() * 3) : 0)); out.push([ds, h, isNb ? (r() < 0.8 ? 'อื่นๆ' : 'Smart Phone') : p[0], fb ? 1 : 0, fb ? 0 : 1, cl ? 1 : 0, dt || (p[0] + ' 128GB'), cl ? cd.getFullYear() + '-' + ('0' + (cd.getMonth() + 1)).slice(-2) + '-' + ('0' + cd.getDate()).slice(-2) : '', '', '']); } }); }
         return out.concat(window.__demoEst || []);
       })(),
+      seo: (function () {
+        var out = [], t = new Date(), PG = [['/รับซื้อ-iphone/', 40], ['/รับซื้อ-ipad/', 22], ['/รับซื้อ-macbook/', 18], ['/รับซื้อโน้ตบุ๊ค/', 30], ['/รับซื้อคอมประกอบ/', 12], ['/รับซื้อ-apple-watch/', 8], ['/รับซื้อเครื่องเกม/', 10], ['/', 35], ['/blog/ขาย-iphone-ที่ไหนดี/', 15]], EV = [['click_line', 0.05], ['click_call', 0.02], ['submit_form', 0.012]];
+        for (var i = 60; i >= 0; i--) { var d = new Date(t); d.setDate(d.getDate() - i); var ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+          PG.forEach(function (p) { var ss = Math.round(p[1] * (0.6 + r() * 0.8)); out.push([ds, p[0], '_sessions', ss]); EV.forEach(function (e) { var n = Math.floor(ss * e[1] * (0.5 + r() * 1.2) + r() * 0.6); if (n) out.push([ds, p[0], e[0], n]); }); }); }
+        return out;
+      })(),
       fbhourly: (function () {
         var out = [], W = [0.2, 0.1, 0.1, 0.1, 0.1, 0.2, 0.4, 0.7, 0.9, 1, 1, 1.1, 1.1, 1, 1, 1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.5, 1.2, 0.6], ws = W.reduce(function (a, b) { return a + b; }, 0);
         spend.forEach(function (x) { if (!x.adset) return; var dow = new Date(x.date + 'T00:00:00').getDay(), wk = dow === 0 || dow === 6;
@@ -3311,7 +3319,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
  */
 (function () {
   var URL_ = (window.APP_CONFIG.API_URL || '').trim();
-  var DEMO_KEY = 'fbat_demo_v11';
+  var DEMO_KEY = 'fbat_demo_v12';
 
   function store(key, val) {
     try { if (val === undefined) return localStorage.getItem(key); if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) { return null; }
@@ -4241,6 +4249,16 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     if (/monitor/.test(s)) return 'Computer Monitor';
     return '';
   }
+  /* v154 · หน้าเว็บ (landing page จาก SEO) → ประเภทสินค้า · '' = จับคู่ไม่ได้ (หน้าแรก/บทความทั่วไป) */
+  function seoKey(page) {
+    var s = String(page || '').toLowerCase().replace(/[-_/+.]+/g, ' '), n = s.replace(/\s+/g, '');
+    var m = guessCat(s) || guessCat(n);
+    if (!m) { if (/ไอโฟน/.test(n)) m = 'iphone'; else if (/ไอแพด/.test(n)) m = 'ipad'; else if (/แมคบุ๊[คก]|แม็คบุ๊[คก]/.test(n)) m = 'macbook'; else if (/โน้?[ตต๊]บุ๊?[คก]|โน๊ตบุ๊[คก]/.test(n)) m = 'notebook'; else if (/คอมประกอบ|คอมพิวเตอร์|คอมเกม|computer|gamingpc|\bpc\b/.test(n + ' ' + s)) m = 'computer'; }
+    if (m) return m;
+    var o = guessOther(s) || guessOther(n);
+    if (!o) { if (/นาฬิกา/.test(n)) o = 'Smart Watch'; else if (/เครื่องเกม|playstation|ps5|ps4|nintendo|steamdeck|rogally|legiongo|xbox/.test(n)) o = 'Game Console'; else if (/กล้อง/.test(n)) o = 'Digital Camera'; else if (/มือถือ|samsung|galaxy/.test(n)) o = 'Smart Phone'; }
+    return o ? 'o:' + o : '';
+  }
   function catMap(data) { try { return JSON.parse((data.config && data.config.cat_map) || '{}') || {}; } catch (e) { return {}; } }
   /** หมวดของค่า Ads: override ที่ตั้งไว้ → เดาจากชื่อ (Ad set/โฆษณา ก่อน แล้วแคมเปญ) · ไม่รู้: FB = กระจาย (mixed) · Google = ไม่นับ (none) */
   function adCat(map, platform, campaign, detail) {
@@ -4346,7 +4364,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     runsOf: runsOf, needsNormalize: needsNormalize, levelState: levelState, campState: campState, budgetMode: budgetMode, firstStart: firstStart,
     spendDaily: spendDaily, spendCoverage: spendCoverage, runResults: runResults, runningDays: runningDays, daysIncl: daysIncl,
     closeDurations: closeDurations, durationStats: durationStats,
-    experiments: experiments, activeTime: activeTime, mergeSameBudget: mergeSameBudget, cleanNote: cleanNote, KPI_CATS: KPI_CATS, purchaseCat: purchaseCat, itemCat: itemCat, prodCat: prodCat, guessCat: guessCat, catMap: catMap, adCat: adCat, costByCat: costByCat, kpiTargets: kpiTargets, weeksBack: weeksBack, fbPerf: fbPerf, fbRows: fbRows, median: median, campaignDaily: campaignDaily, productList: productList, splitProduct: splitProduct, MIN_DAYS: MIN_DAYS,
+    experiments: experiments, activeTime: activeTime, mergeSameBudget: mergeSameBudget, cleanNote: cleanNote, KPI_CATS: KPI_CATS, purchaseCat: purchaseCat, itemCat: itemCat, prodCat: prodCat, guessCat: guessCat, seoKey: seoKey, catMap: catMap, adCat: adCat, costByCat: costByCat, kpiTargets: kpiTargets, weeksBack: weeksBack, fbPerf: fbPerf, fbRows: fbRows, median: median, campaignDaily: campaignDaily, productList: productList, splitProduct: splitProduct, MIN_DAYS: MIN_DAYS,
     fmt: { baht: bahtUI, int: int, pct: pct, thDate: thDate, thRange: thRange }
   };
 })();
@@ -4840,6 +4858,7 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       return o;
     }).filter(function (r) { return /^\d{4}-\d{2}$/.test(r.month); });
     d.purchases = (d.purchases || []).map(function (a) { var o = Array.isArray(a) ? { date: nd(a[0]), category: a[1], fb: !!a[2], line: !!a[3], bought: a[4], repair: a[5], sell: a[6], fbName: a[7] || '', detail: a[8] || '', seen: String(a[9] || ''), pid: String(a[10] || ''), estRef: String(a[11] || '') } : a, pc = C.prodCat(o.category, o.detail); o.k = pc.k; o.cat = pc.sub; o.guess = pc.guess; return o; });
+    d.seo = (d.seo || []).map(function (a) { return Array.isArray(a) ? { date: nd(a[0]), page: String(a[1] || ''), event: String(a[2] || ''), count: Number(a[3]) || 0 } : a; }).filter(function (e) { return e.date; });
     d.ga4 = (d.ga4 || []).map(function (a) { return Array.isArray(a) ? { date: nd(a[0]), event: String(a[1]), count: Number(a[2]) || 0 } : a; }).filter(function (e) { return e.date; });
     d.estimates = (d.estimates || []).map(function (a) { var o = Array.isArray(a) ? { date: nd(a[0]), hour: Number(a[1]), category: a[2], fb: !!a[3], line: !!a[4], closed: !!a[5], detail: a[6] || '', closeDate: nd(a[7]) || '', pid: String(a[8] || ''), estId: String(a[9] || '') } : a, pc = C.prodCat(o.category, o.detail); o.k = pc.k; o.cat = pc.sub; o.guess = pc.guess; return o; }).filter(function (e) { return e.date; });
     d.fbhourly = (d.fbhourly || []).map(function (a) { return Array.isArray(a) ? { date: nd(a[0]), hour: Number(a[1]) || 0, campaign: a[2], adset: a[3], spend: (Number(a[4]) || 0) * (d.fbhourly_vat || 1), chats: Number(a[5]) || 0 } : a; }).filter(function (e) { return e.date; });
@@ -6817,14 +6836,21 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
     var keyOf = function (e) { return MAIN[e.k] ? e.k : 'o:' + (String(e.cat || e.category || '').trim() || 'ไม่ระบุ'); }, nameOf = function (k) { return MAIN[k] || k.slice(2); };
     var days = [], dm = {}, d = a, guard = 0;
     while (d <= b && guard++ < 400) { dm[d] = { d: d, cv: 0, e: 0, em: 0, s: 0, l: 0 }; days.push(dm[d]); d = C.addDays(d, 1); }
-    var pm = {}, P = function (k) { return pm[k] || (pm[k] = { k: k, n: nameOf(k), cv: 0, e: 0, s: 0, l: 0, main: !!MAIN[k] }); };
+    var pm = {}, P = function (k) { return pm[k] || (pm[k] = { k: k, n: nameOf(k), cv: 0, e: 0, s: 0, l: 0, sk: 0, ss: 0, main: !!MAIN[k] }); };
     var cmap = C.catMap(S.data);
     var hasC = {}; (S.data.gads || []).forEach(function (g) { if (!dm[g.date]) return; var k = C.adCat(cmap, 'g', g.campaign, ''); if (!MAIN[k] && String(k).indexOf('o:') !== 0) return; hasC[k] = 1; var o = P(k); o.main = true; o.cv += +g.conversions || 0; if (!cf.prod || cf.prod === k) dm[g.date].cv += +g.conversions || 0; });
     (S.data.estimates || []).forEach(function (e) { if (!dm[e.date]) return; var k = keyOf(e), o = P(k), late = e.closed && e.closeDate && e.closeDate > e.date; o.e++; if (e.closed) { if (late) o.l++; else o.s++; }
       if (cf.prod && cf.prod !== k) return; var z = dm[e.date]; z.e++; if (hasC[k]) z.em++; if (e.closed) { if (late) z.l++; else z.s++; } });
-    var PL = Object.keys(pm).map(function (k) { return pm[k]; }).filter(function (o) { return o.e || o.cv; });
-    var T = PL.reduce(function (t, o) { t.cv += o.cv; t.e += o.e; t.s += o.s; t.l += o.l; if (o.main) t.em += o.e; return t; }, { cv: 0, e: 0, em: 0, s: 0, l: 0 }), avg = T.e ? (T.s + T.l) / T.e : 0;
-    PL.sort(function (x, y) { var rx = x.e ? (x.s + x.l) / x.e : -1, ry = y.e ? (y.s + y.l) / y.e : -1; return ry - rx || y.e - x.e; });
+    /* v154 · SEO (GA4 Organic Search) · ทัก = key event ที่ตั้งไว้ในหน้าตั้งค่า (ไม่ตั้ง = ทุก key event) */
+    var sEv = String(S.data.config.ga4_events || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean), SE = {}, SEN = {}, sKey = {}, hasSeo = (S.data.seo || []).length > 0;
+    (S.data.seo || []).forEach(function (r) { if (r.date < a || r.date > b) return; var k = sKey[r.page]; if (k == null) k = sKey[r.page] = C.seoKey(r.page);
+      var g = SE[k || '_'] || (SE[k || '_'] = { k: k || '_', ss: 0, ev: {}, t: 0 });
+      if (r.event === '_sessions') { g.ss += r.count; if (k) P(k).ss += r.count; return; }
+      g.ev[r.event] = (g.ev[r.event] || 0) + r.count; SEN[r.event] = (SEN[r.event] || 0) + r.count;
+      if (!sEv.length || sEv.indexOf(r.event) >= 0) { g.t += r.count; if (k) P(k).sk += r.count; } });
+    var PL = Object.keys(pm).map(function (k) { return pm[k]; }).filter(function (o) { return o.e || o.cv || o.sk; });
+    var T = PL.reduce(function (t, o) { t.cv += o.cv; t.e += o.e; t.s += o.s; t.l += o.l; t.sk += o.sk; t.ss += o.ss; if (o.main) t.em += o.e; return t; }, { cv: 0, e: 0, em: 0, s: 0, l: 0, sk: 0, ss: 0 }), avg = T.e ? (T.s + T.l) / T.e : 0;
+    var MO = ['iphone', 'ipad', 'macbook', 'notebook', 'computer']; PL.sort(function (x, y) { var ix = MO.indexOf(x.k), iy = MO.indexOf(y.k); ix = ix < 0 ? 9 : ix; iy = iy < 0 ? 9 : iy; return ix - iy || y.e - x.e || (y.s + y.l) - (x.s + x.l); });
     if (cf.prod && !pm[cf.prod]) cf.prod = '';
     var Ts = days.reduce(function (t, z) { t.cv += z.cv; t.e += z.e; t.em += z.em; t.s += z.s; t.l += z.l; return t; }, { cv: 0, e: 0, em: 0, s: 0, l: 0 });
     var pc = function (x, y) { return y ? Math.round(x / y * 100) + '%' : '–'; }, rc = function (r) { return r == null ? '' : r < avg * 0.8 ? 'lo' : r > avg * 1.2 ? 'hi' : ''; };
@@ -6837,11 +6863,30 @@ html[data-sb="b"] .sidebar.g2 .g2-rb.on .g2-ic { background: var(--grad-h) !impo
       '<div><span>เคสประเมิน</span><b>' + F.int(T.e) + '</b><em>' + (T.cv ? 'สินค้าที่มีแคมเปญ ' + pc(T.em, T.cv) + ' ของคนทัก' : '–') + '</em></div>' +
       '<div><span>ปิดได้ (นับตามวันประเมิน)</span><b>' + F.int(T.s + T.l) + '<small>เครื่อง</small></b><em>วันเดียวกัน ' + F.int(T.s) + ' · ตามมาวันหลัง ' + F.int(T.l) + '</em></div>' +
       '<div><span>อัตราปิด</span><b>' + pc(T.s + T.l, T.e) + '</b><em>ปิดได้ ÷ เคสประเมิน</em></div></div>';
-    var clBar = function (s1, l1, e1) { var w = e1 ? 100 / Math.max(e1, 1) : 0; return '<span class="coh-cl"><span class="bar"><i class="a" style="width:' + Math.min(100, s1 * w * 1.6) + '%"></i><i class="b" style="width:' + Math.min(100, l1 * w * 1.6) + '%"></i></span>' + F.int(s1) + ' / ' + F.int(l1) + '</span>'; };
-    html += '<div class="card coh-c"><div class="card-head"><div><h2 class="card-title">แยกสินค้า: คนทัก → เคส → ปิดได้</h2><div class="card-sub">ทุกประเภทสินค้า · เรียงจากอัตราปิดมากไปน้อย · ปิดได้นับตามวันที่ประเมิน · Conversion มีเฉพาะสินค้าที่มีแคมเปญ (ตั้งได้ในหน้าตั้งค่า) · กดแถวเพื่อดูรายวันของสินค้านั้น</div></div></div>' +
-      (PL.length ? '<div class="table-wrap"><table class="t coh-t"><thead><tr><th>สินค้า</th><th class="r">Conversion</th><th class="r">เคสประเมิน</th><th class="r">เคส ÷ Conv.</th><th class="r">ปิดได้</th><th class="r">ปิดวันเดียวกัน / ตามมา</th><th class="r">อัตราปิด</th></tr></thead><tbody>' +
-        PL.map(function (o) { var r = o.e ? (o.s + o.l) / o.e : null; return '<tr class="coh-pr' + (cf.prod === o.k ? ' sel' : '') + '" data-cprod="' + esc(o.k) + '"><td><b>' + esc(o.n) + '</b></td><td class="r">' + (o.main ? F.int(Math.round(o.cv)) : '<span class="muted">–</span>') + '</td><td class="r"><b>' + F.int(o.e) + '</b></td><td class="r">' + (o.main && o.cv ? pc(o.e, o.cv) : '<span class="muted">–</span>') + '</td><td class="r"><b>' + F.int(o.s + o.l) + '</b></td><td class="r">' + clBar(o.s, o.l, o.e) + '</td><td class="r"><span class="coh-rt ' + rc(r) + '">' + (r == null ? '–' : Math.round(r * 100) + '%') + '</span></td></tr>'; }).join('') +
-        '</tbody><tfoot><tr><td>รวม ' + PL.length + ' ประเภท</td><td class="r">' + F.int(Math.round(T.cv)) + '</td><td class="r">' + F.int(T.e) + '</td><td class="r">' + pc(T.em, T.cv) + '</td><td class="r">' + F.int(T.s + T.l) + '</td><td class="r">' + F.int(T.s) + ' / ' + F.int(T.l) + '</td><td class="r">' + pc(T.s + T.l, T.e) + '</td></tr></tfoot></table></div>' : '<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>') + '</div>';
+    var clBar = function (s1, l1, e1) { var w = e1 ? 100 / e1 : 0; return '<span class="coh-bar"><i class="a" style="width:' + Math.min(100, s1 * w) + '%"></i><i class="b" style="width:' + Math.min(100, l1 * w) + '%"></i></span>'; };
+    var seoTd = function (sk, ss) { return hasSeo ? '<td class="coh-seo">' + (sk || ss ? '<b>' + F.int(sk) + '</b> <small>' + F.int(ss) + '</small>' : '<span class="mu">–</span>') + '</td>' : ''; };
+    var DC = ['#e05a26', '#9a3412', '#3b3b48', '#c2410c', '#6b6b78', '#7c2d12', '#a1a1ad'], cl0 = PL.filter(function (o) { return o.s + o.l > 0; }).slice().sort(function (x, y) { return (y.s + y.l) - (x.s + x.l); }), ctot = T.s + T.l;
+    var dParts = cl0.slice(0, 6).map(function (o) { return { n: o.n, v: o.s + o.l }; }); if (cl0.length > 6) dParts.push({ n: 'อื่นๆ ' + (cl0.length - 6) + ' ประเภท', v: cl0.slice(6).reduce(function (t, o) { return t + o.s + o.l; }, 0) });
+    var dSvg = '', acc = 0, CIR = 2 * Math.PI * 60; dParts.forEach(function (q, ii) { var ln = q.v / Math.max(ctot, 1) * CIR; dSvg += '<circle r="60" cx="80" cy="80" fill="none" stroke="' + DC[ii] + '" stroke-width="26" stroke-dasharray="' + ln.toFixed(2) + ' ' + CIR.toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 80 80)"/>'; acc += ln; });
+    var donut = '<div class="coh-dn"><h3>ปิดได้ ' + F.int(ctot) + ' เครื่อง มาจากสินค้าไหน</h3><div class="cs">สัดส่วนเครื่องที่ปิดได้ · เรียงจากมากไปน้อย</div>' + (ctot ? '<div class="coh-dnb"><svg viewBox="0 0 160 160" width="128" height="128"><circle r="60" cx="80" cy="80" fill="none" stroke="#e9e9ee" stroke-width="26"/>' + dSvg + '<text x="80" y="80" text-anchor="middle" font-size="24" font-weight="600" fill="currentColor">' + F.int(ctot) + '</text><text x="80" y="100" text-anchor="middle" font-size="12" fill="#8a8a99">เครื่อง</text></svg><div class="coh-dl">' +
+      dParts.map(function (q, ii) { return '<div><i style="background:' + DC[ii] + '"></i><span>' + esc(q.n) + '</span><b>' + F.int(q.v) + '</b><small>' + Math.round(q.v / ctot * 100) + '%</small></div>'; }).join('') + '</div></div>' : '<div class="empty">ยังไม่มีเครื่องที่ปิดได้ในช่วงนี้</div>') + '</div>';
+    var clBar = function (s1, l1, e1) { var w = e1 ? 100 / e1 : 0; return '<span class="coh-bar"><i class="a" style="width:' + Math.min(100, s1 * w) + '%"></i><i class="b" style="width:' + Math.min(100, l1 * w) + '%"></i></span>'; };
+    html += '<div class="card coh-c"><div class="card-head"><div><h2 class="card-title">แยกสินค้า: คนทัก → เคส → ปิดได้</h2><div class="card-sub">สินค้าหลักอยู่บนสุด ที่เหลือเรียงตามจำนวนเคส · ปิดได้นับตามวันที่ประเมิน' + (hasSeo ? ' · SEO ทัก = key event จากคนที่มาทาง Organic Search (ตัวเล็ก = คนเข้า)' : '') + ' · กดแถวเพื่อดูรายวัน</div></div></div>' +
+      (PL.length ? '<div class="coh-lay"><div class="table-wrap"><table class="coh-pt"><thead><tr><th>สินค้า</th><th>Ads Conv.</th>' + (hasSeo ? '<th class="coh-seo">SEO ทัก <small>คนเข้า</small></th>' : '') + '<th>เคส</th><th>เคส÷Conv.</th><th>ปิดได้ <small>วันเดียวกัน/ตามมา</small></th><th>อัตราปิด</th></tr></thead><tbody>' +
+        PL.map(function (o) { var r = o.e ? (o.s + o.l) / o.e : null; return '<tr class="coh-pr' + (cf.prod === o.k ? ' sel' : '') + '" data-cprod="' + esc(o.k) + '"><td>' + esc(o.n) + '</td><td>' + (o.main ? F.int(Math.round(o.cv)) : '<span class="mu">–</span>') + '</td>' + seoTd(o.sk, o.ss) + '<td><b>' + F.int(o.e) + '</b></td><td class="mu">' + (o.main && o.cv ? pc(o.e, o.cv) : '–') + '</td><td><b>' + F.int(o.s + o.l) + '</b> <small>' + F.int(o.s) + '/' + F.int(o.l) + '</small></td><td><span class="coh-rc">' + clBar(o.s, o.l, o.e) + '<span class="coh-rt ' + rc(r) + '">' + (r == null ? '–' : Math.round(r * 100) + '%') + '</span></span></td></tr>'; }).join('') +
+        '</tbody><tfoot><tr><td>รวม ' + PL.length + ' ประเภท</td><td>' + F.int(Math.round(T.cv)) + '</td>' + seoTd(T.sk, T.ss) + '<td>' + F.int(T.e) + '</td><td class="mu">' + pc(T.em, T.cv) + '</td><td>' + F.int(T.s + T.l) + ' <small>' + F.int(T.s) + '/' + F.int(T.l) + '</small></td><td><span class="coh-rc">' + clBar(T.s, T.l, T.e) + '<span class="coh-rt">' + pc(T.s + T.l, T.e) + '</span></span></td></tr></tfoot></table></div>' + donut + '</div>' : '<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>') + '</div>';
+    /* v154 · ตาราง SEO key event แยกสินค้า (ตามหน้าที่เข้า) */
+    if (hasSeo) {
+      var evs = Object.keys(SEN).sort(function (x, y) { return SEN[y] - SEN[x]; }).slice(0, 6), MO2 = ['iphone', 'ipad', 'macbook', 'notebook', 'computer'];
+      var SL = Object.keys(SE).map(function (k) { var g = SE[k]; g.all = evs.reduce(function (t, e) { return t + (g.ev[e] || 0); }, 0); g.n = k === '_' ? 'หน้าอื่น (หน้าแรก / บทความทั่วไป)' : nameOf(k); return g; }).filter(function (g) { return g.ss || g.all; });
+      SL.sort(function (x, y) { if (x.k === '_') return 1; if (y.k === '_') return -1; var ix = MO2.indexOf(x.k), iy = MO2.indexOf(y.k); ix = ix < 0 ? 9 : ix; iy = iy < 0 ? 9 : iy; return ix - iy || y.t - x.t || y.ss - x.ss; });
+      var ST = SL.reduce(function (t, g) { t.ss += g.ss; t.t += g.t; evs.forEach(function (e) { t.ev[e] = (t.ev[e] || 0) + (g.ev[e] || 0); }); return t; }, { ss: 0, t: 0, ev: {} });
+      var evN = function (e) { return e === 'click_line' ? 'กด LINE' : e === 'click_call' ? 'กดโทร' : e; };
+      html += '<div class="card coh-c mt"><div class="card-head"><div><h2 class="card-title">SEO: Key event แยกสินค้า</h2><div class="card-sub">เฉพาะคนที่มาจาก Organic Search · แยกตามหน้าแรกที่เข้าเว็บ · ทัก = ' + (sEv.length ? esc(sEv.join(', ')) : 'ทุก key event') + ' · ข้อมูล GA4 ช้าประมาณ 1–2 วัน</div></div></div>' +
+        (SL.length ? '<div class="table-wrap"><table class="coh-pt coh-st"><thead><tr><th>สินค้า (หน้าที่เข้า)</th><th>คนเข้า</th>' + evs.map(function (e) { return '<th>' + esc(evN(e)) + '</th>'; }).join('') + '<th>ทัก</th><th>ทัก ÷ คนเข้า</th></tr></thead><tbody>' +
+          SL.map(function (g) { return '<tr' + (g.k === '_' ? ' class="coh-so"' : '') + '><td>' + esc(g.n) + '</td><td>' + F.int(g.ss) + '</td>' + evs.map(function (e) { return '<td>' + (g.ev[e] ? F.int(g.ev[e]) : '<span class="mu">–</span>') + '</td>'; }).join('') + '<td><b>' + F.int(g.t) + '</b></td><td class="mu">' + pc(g.t, g.ss) + '</td></tr>'; }).join('') +
+          '</tbody><tfoot><tr><td>รวม</td><td>' + F.int(ST.ss) + '</td>' + evs.map(function (e) { return '<td>' + F.int(ST.ev[e] || 0) + '</td>'; }).join('') + '<td>' + F.int(ST.t) + '</td><td class="mu">' + pc(ST.t, ST.ss) + '</td></tr></tfoot></table></div>' : '<div class="empty">ยังไม่มีข้อมูล SEO ในช่วงนี้</div>') + '</div>';
+    }
     var selN = cf.prod ? nameOf(cf.prod) : 'ทุกสินค้า', showCv = !cf.prod || !!hasC[cf.prod];
     // chart
     var W = 1300, H = 300, L = 44, B = 40, Tp = 24, n = days.length || 1, gw = (W - L - 10) / n, mx = Math.max(4, Math.max.apply(null, days.map(function (z) { return Math.max(showCv ? z.cv : 0, z.e); }).concat([1]))), st = mx > 200 ? 100 : mx > 80 ? 50 : mx > 30 ? 10 : 5;
